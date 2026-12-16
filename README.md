@@ -1,6 +1,17 @@
-﻿# Project Lucid - sito di presentazione
+# Project Lucid - sito di presentazione
 
 Sito statico (Next.js 16, `output: 'export'`) per presentare il progetto in classe. Tutto in italiano.
+
+## Link
+
+- **Sito online:** https://ghiacciodevelopments.github.io/project-lucid-site/
+- **Presentazione (slide):** https://ghiacciodevelopments.github.io/project-lucid-site/presenta/
+- **Download (release v1.0):** https://github.com/GhiaccioDevelopments/project-lucid-site/releases/tag/v1.0
+  - Windows: https://github.com/GhiaccioDevelopments/project-lucid-site/releases/download/v1.0/ProjectLucid_Windows.zip
+  - macOS: https://github.com/GhiaccioDevelopments/project-lucid-site/releases/download/v1.0/ProjectLucid_Mac.zip
+- **Documento di progetto (PDF):** https://ghiacciodevelopments.github.io/project-lucid-site/docs/DOCUMENTO_PROGETTO.pdf
+
+Il sito si pubblica da solo su GitHub Pages a ogni push su `main` (`.github/workflows/pages.yml`).
 
 ## Comandi
 - `npm run dev` / `npm run build` (la cartella `out/` si ospita ovunque) / `npm run lint`
