@@ -8,7 +8,7 @@ export const TRAILER_PAGE = 'https://streamable.com/wqmpi0'
 //  - TUTORIAL_MP4: file in public/ (es. '/video/tutorial.mp4'), niente file pesanti nel repo se possibile
 //  - TUTORIAL_EMBED: URL di embed (YouTube '.../embed/ID', Streamable '.../e/ID', ...)
 // Se entrambi sono vuoti il sito mostra il segnaposto "Il video tutorial arriva presto".
-export const TUTORIAL_MP4 = ''
+export const TUTORIAL_MP4 = '/video/tutorial.mp4'
 export const TUTORIAL_EMBED = ''
 export const TUTORIAL_POSTER = '/img/titolo.webp'
 
