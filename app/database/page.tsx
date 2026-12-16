@@ -35,6 +35,7 @@ export default function Database() {
           ))}
         </div>
         <p className="mt-6 max-w-3xl text-muted">La parte online è facoltativa: senza server il menu Online mostra &quot;Modalità offline&quot; e il resto del gioco funziona normalmente.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted">Stato onesto: il database è online e verificato sul server reale (test pgTAP e prove con richieste REST: accesso, salvataggio nel cloud, classifica). Le schermate online e i salvataggi nel cloud dentro al gioco sono implementati ma non sono ancora stati provati in partita contro il server.</p>
       </Section>
 
       <Section id="er" eyebrow="Diagramma" title="Schema E/R" intro={<p>{ER.counts.entities} entità, {ER.counts.relationships} relazioni e {ER.counts.attributes} attributi. Il disegno è creato automaticamente dal file <code>project-lucid.erschema</code>: se lo schema cambia, cambia anche questa pagina.</p>}>
@@ -43,7 +44,12 @@ export default function Database() {
           <a href={withBase(ER_PDF_URL)} className="btn btn-primary" download>Scarica lo schema E/R in PDF</a>
         </div>
         <p className="mt-2 text-sm text-muted">Il PDF è la versione disegnata a parte per la consegna; il diagramma qui sopra segue sempre il file più recente.</p>
-        {ER.generalizations.length > 0 && <p className="mt-2 text-sm text-muted">Generalizzazioni nel file: {ER.generalizations.length}.</p>}
+        {ER.generalizations.length > 0 && (
+          <div className="mt-2 text-sm text-muted">
+            <p>Generalizzazioni (figlie → padre):</p>
+            <ul className="list-disc pl-5">{ER.generalizations.map((g) => <li key={g}>{g}</li>)}</ul>
+          </div>
+        )}
       </Section>
 
       <Section id="entita" eyebrow="Entità e attributi" title="Che cosa memorizziamo" intro={<p>Ogni entità con i suoi attributi. La chiave identificativa è evidenziata.{hasExtra ? '' : ' Il file E/R non contiene tipi e obbligatorietà: li trovi nelle tabelle SQL più sotto.'}</p>}>

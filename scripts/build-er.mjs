@@ -12,9 +12,10 @@ fs.mkdirSync(OUT, { recursive: true })
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/project-lucid.erschema'), 'utf8'))
 const dg = schema.diagram
-const nodes = dg.nodes
-const edges = dg.edges
+const nodes = dg.nodes || []
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]))
+// archi verso nodi che non esistono (file modificato a meta') vengono ignorati invece di far fallire la build
+const edges = (dg.edges || []).filter((e) => byId[e.sourceId] && byId[e.targetId])
 
 // ------------------------------------------------------------------ modello
 const attrEdges = edges.filter((e) => e.type === 'attribute')
@@ -78,7 +79,29 @@ const relationships = nodes
     return { id: r.id, label: r.label, kind, parts, attrs: (attrsOf[r.id] || []).map((a) => byId[a].label) }
   })
 
-const generalizations = (dg.generalizationGroups || []).map((g) => JSON.stringify(g))
+// generalizzazioni: il formato esatto del file non e' documentato, quindi si accettano i nomi di campo piu' probabili
+const pickId = (v) => (v && typeof v === 'object' ? v.entityId || v.id || v.nodeId : v)
+const genGroups = (dg.generalizationGroups || []).map((g) => {
+  const parent = pickId(g.parentId ?? g.parentEntityId ?? g.parent ?? g.superEntityId ?? g.generalEntityId ?? g.supertypeId)
+  const kids = g.childIds ?? g.childEntityIds ?? g.children ?? g.subEntityIds ?? g.specificEntityIds ?? g.subtypeIds ?? []
+  const children = (Array.isArray(kids) ? kids : [kids]).map(pickId).filter((id) => byId[id])
+  const flags = [g.coverage ?? (g.isTotal === undefined ? undefined : g.isTotal ? 'totale' : 'parziale'), g.disjointness ?? (g.isExclusive === undefined ? undefined : g.isExclusive ? 'esclusiva' : 'sovrapposta')].filter(Boolean)
+  return { parent: byId[parent] ? parent : null, children, flags, raw: g }
+})
+// archi di tipo generalizzazione/ereditarieta' (figlio -> padre) non coperti da un gruppo
+const genEdges = edges.filter((e) => /generali|inherit|isa|is-a|subtype|special/i.test(e.type || ''))
+for (const e of genEdges) {
+  if (byId[e.sourceId].type !== 'entity' || byId[e.targetId].type !== 'entity') continue
+  if (genGroups.some((g) => g.parent === e.targetId && g.children.includes(e.sourceId))) continue
+  const g = genGroups.find((q) => q.parent === e.targetId)
+  if (g) g.children.push(e.sourceId)
+  else genGroups.push({ parent: e.targetId, children: [e.sourceId], flags: [], raw: null })
+}
+const generalizations = genGroups.map((g) =>
+  g.parent
+    ? `${g.children.map((c) => byId[c].label).join(', ') || '?'} → ${byId[g.parent].label}${g.flags.length ? ` (${g.flags.join(', ')})` : ''}`
+    : JSON.stringify(g.raw),
+)
 
 // ------------------------------------------------------------------ disegno SVG
 const C = { ink: '#d9cfba', dim: '#8d8575', red: '#c4332a', redDim: '#7e1f1a', keyFill: '#3a1210', bg: '#0b0909', card: '#e6b85c' }
@@ -137,6 +160,22 @@ function render(pos, tf = 1) {
       const ux = dx / len, uy = dy / len
       const d = Math.min(30, len / 2)
       labels.push({ x: p1.x + ux * d - uy * 13, y: p1.y + uy * d + ux * 13, t: part.cardinality })
+    }
+  }
+  o.push('</g>')
+  // generalizzazioni: linea da ogni figlio al padre, freccia piena sul padre
+  o.push(`<g stroke="${C.ink}" stroke-width="2" fill="${C.ink}">`)
+  for (const g of genGroups) {
+    if (!g.parent || !S[g.parent]) continue
+    const P = S[g.parent]
+    for (const c of g.children) {
+      const K = S[c]
+      if (!K) continue
+      const p1 = boundary(K, { x: P.cx, y: P.cy }), p2 = boundary(P, { x: K.cx, y: K.cy })
+      const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1
+      const ux = dx / len, uy = dy / len, A = 14 * tf
+      o.push(`<line x1="${f1(p1.x)}" y1="${f1(p1.y)}" x2="${f1(p2.x - ux * A)}" y2="${f1(p2.y - uy * A)}"/>`)
+      o.push(`<polygon points="${f1(p2.x)},${f1(p2.y)} ${f1(p2.x - ux * A - uy * A * 0.5)},${f1(p2.y - uy * A + ux * A * 0.5)} ${f1(p2.x - ux * A + uy * A * 0.5)},${f1(p2.y - uy * A - ux * A * 0.5)}"/>`)
     }
   }
   o.push('</g>')

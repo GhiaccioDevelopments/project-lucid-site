@@ -203,6 +203,8 @@ export function Presenter() {
 
   const go = useCallback((n: number) => setI(Math.min(list.length - 1, Math.max(0, n))), [list.length])
   const full = useCallback(() => {
+    // dopo il clic il pulsante non tiene il focus: Spazio/Invio tornano a cambiare slide
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
     if (document.fullscreenElement) void document.exitFullscreen()
     else void root.current?.requestFullscreen?.()
   }, [])
@@ -215,7 +217,9 @@ export function Presenter() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLElement && /INPUT|TEXTAREA/.test(e.target.tagName)) return
+      if (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return
+      // Invio e Spazio su un pulsante o link con il focus devono attivare quel controllo, non cambiare slide
+      if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof HTMLElement && e.target.closest('button, a')) return
       if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); setI((c) => Math.min(list.length - 1, c + 1)) }
       else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); setI((c) => Math.max(0, c - 1)) }
       else if (e.key === 'Home') setI(0)
@@ -258,9 +262,9 @@ export function Presenter() {
           <div className="h-full bg-blood transition-all" style={{ width: `${((i + 1) / list.length) * 100}%` }} />
         </div>
         <span className="mono text-muted">{i + 1}/{list.length}</span>
-        <button className="rounded border border-line px-3 py-1.5 hover:text-amber" onClick={() => go(i - 1)} aria-label="Slide precedente">←</button>
-        <button className="rounded border border-line px-3 py-1.5 hover:text-amber" onClick={() => go(i + 1)} aria-label="Slide successiva">→</button>
-        <button className="hidden rounded border border-line px-3 py-1.5 hover:text-amber sm:block" onClick={() => setNotes((v) => !v)} title="Tasto N">Appunti</button>
+        <button className="rounded border border-line px-3 py-1.5 hover:text-amber" onClick={(e) => { e.currentTarget.blur(); go(i - 1) }} aria-label="Slide precedente">←</button>
+        <button className="rounded border border-line px-3 py-1.5 hover:text-amber" onClick={(e) => { e.currentTarget.blur(); go(i + 1) }} aria-label="Slide successiva">→</button>
+        <button className="hidden rounded border border-line px-3 py-1.5 hover:text-amber sm:block" onClick={(e) => { e.currentTarget.blur(); setNotes((v) => !v) }} title="Tasto N">Appunti</button>
         <button className="rounded border border-line px-3 py-1.5 hover:text-amber" onClick={full} title="Tasto F">Schermo intero</button>
       </div>
       <style>{`@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`}</style>
