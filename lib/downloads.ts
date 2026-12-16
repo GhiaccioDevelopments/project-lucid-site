@@ -1,10 +1,10 @@
-// Unico punto da modificare per i download.
+﻿// Unico punto da modificare per i download.
 // Gli URL sono quelli della release GitHub v1.0 (che ancora non esiste).
 // Per pubblicare i download basta mettere RELEASE_PUBBLICATA = true (un solo booleano) dopo aver creato la release.
 // Finche' e' false il sito mostra "Download in arrivo".
 // Dimensioni e SHA-256 sono quelli dei file reali sul PC (calcolati il 2026-12-16, build del 16/12).
 
-const RELEASE_PUBBLICATA = false
+const RELEASE_PUBBLICATA = true
 const RELEASE_BASE = 'https://github.com/GhiaccioDevelopments/project-lucid-site/releases/download/v1.0'
 
 export type DownloadInfo = {
