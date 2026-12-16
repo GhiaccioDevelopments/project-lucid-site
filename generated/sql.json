@@ -1,0 +1,767 @@
+{
+ "tables": [
+  {
+   "name": "checkpoint",
+   "columns": [
+    {
+     "name": "id",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "capitolo",
+     "type": "smallint",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": true,
+     "def": ""
+    },
+    {
+     "name": "sequenza",
+     "type": "smallint",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": true,
+     "def": ""
+    },
+    {
+     "name": "obbligatorio",
+     "type": "boolean",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "true"
+    },
+    {
+     "name": "descrizione",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [
+    "constraint checkpoint_capitolo_sequenza_uq unique (capitolo, sequenza)"
+   ],
+   "comment": "Catalogo dei checkpoint per capitolo (id = checkpointId del CheckpointTrigger in Unity). Entita' CHECKPOINT (aggiunta al modello).",
+   "hasRls": true
+  },
+  {
+   "name": "utente",
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "users",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "nickname",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "avatar_id",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "'default'"
+    },
+    {
+     "name": "tempo_di_gioco",
+     "type": "bigint",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "0"
+    },
+    {
+     "name": "checkpoint_id",
+     "type": "text",
+     "pk": false,
+     "notNull": false,
+     "fk": "checkpoint",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "data_registrazione",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    },
+    {
+     "name": "ultimo_cambio_nickname",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [],
+   "comment": "Entita' USER. id = auth.users.id: email e password sono gestite da Supabase Auth (password mai in chiaro). Creato dal trigger on_auth_user_created.",
+   "hasRls": true
+  },
+  {
+   "name": "trofeo",
+   "columns": [
+    {
+     "name": "task",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "nome",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "rank",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "descrizione",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "punti",
+     "type": "int",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "nascosto",
+     "type": "boolean",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "false"
+    },
+    {
+     "name": "sbloccabile_dal_client",
+     "type": "boolean",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "false"
+    }
+   ],
+   "constraints": [],
+   "comment": "Entita' TROFEO. Catalogo in sola lettura per i client.",
+   "hasRls": true
+  },
+  {
+   "name": "ottiene",
+   "columns": [
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "utente",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "trofeo_task",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": "trofeo",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "data",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    }
+   ],
+   "constraints": [
+    "constraint ottiene_pk primary key (utente_id, trofeo_task)"
+   ],
+   "comment": "Relazione OTTIENE: trofei sbloccati. La chiave (utente, trofeo) rende lo sblocco idempotente. Il limite (0,20) del modello e' documentato in Docs/ER.md e non e' imposto dal database.",
+   "hasRls": true
+  },
+  {
+   "name": "partita",
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": true,
+     "def": "gen_random_uuid()"
+    },
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": false,
+     "notNull": true,
+     "fk": "utente",
+     "unique": true,
+     "def": ""
+    },
+    {
+     "name": "difficolta",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "stato",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "'open'"
+    },
+    {
+     "name": "inizio",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    },
+    {
+     "name": "fine",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "durata",
+     "type": "int",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "durata_client",
+     "type": "int",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "capitolo",
+     "type": "smallint",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "1"
+    },
+    {
+     "name": "finale",
+     "type": "text",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "morti",
+     "type": "int",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "0"
+    },
+    {
+     "name": "mostri",
+     "type": "int",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "0"
+    }
+   ],
+   "constraints": [
+    "constraint partita_chiusa_coerente check ((stato = 'open') = (fine is null))",
+    "constraint partita_finale_solo_se_completata check (finale is null or stato = 'completed')",
+    "constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio)",
+    "constraint partita_id_utente_uq unique (id, utente_id)"
+   ],
+   "comment": "Entita' PARTITA (aggiunta al modello). Aperta da start_game_session, chiusa una sola volta da end_game_session.",
+   "hasRls": true
+  },
+  {
+   "name": "attraversa",
+   "columns": [
+    {
+     "name": "partita_id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "partita",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "checkpoint_id",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": "checkpoint",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "tempo_trascorso",
+     "type": "int",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [
+    "constraint attraversa_pk primary key (partita_id, checkpoint_id)"
+   ],
+   "comment": "Relazione ATTRAVERSA (aggiunta al modello): checkpoint raggiunti in una partita. Scritta solo da record_checkpoint.",
+   "hasRls": true
+  },
+  {
+   "name": "classifica",
+   "columns": [
+    {
+     "name": "id",
+     "type": "bigint generated always as identity",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": false,
+     "notNull": true,
+     "fk": "utente",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "data",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    },
+    {
+     "name": "difficolta",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "tempo",
+     "type": "int",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [],
+   "comment": "Entita' CLASSIFICA unita alla relazione ENTRA (1,1): una riga per partita completata e validata. Scritta SOLO da end_game_session.",
+   "hasRls": true
+  },
+  {
+   "name": "impostazione",
+   "columns": [
+    {
+     "name": "id",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "categoria",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [],
+   "comment": "Entita' IMPOSTAZIONE: catalogo delle impostazioni sincronizzabili (chiavi di SettingsData).",
+   "hasRls": true
+  },
+  {
+   "name": "modifica",
+   "columns": [
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "utente",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "impostazione_id",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": "impostazione",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "valore",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [
+    "constraint modifica_pk primary key (utente_id, impostazione_id)"
+   ],
+   "comment": "Relazione MODIFICA: valore scelto dall'utente per un'impostazione. Scritta da save_settings.",
+   "hasRls": true
+  },
+  {
+   "name": "collezionabile",
+   "columns": [
+    {
+     "name": "id",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "nome",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "descrizione",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "capitolo",
+     "type": "smallint",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "tipo",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [],
+   "comment": "Entita' COLLEZIONABILE (aggiunta al modello): documenti, registrazioni, foto, segreti del gioco.",
+   "hasRls": true
+  },
+  {
+   "name": "raccoglie",
+   "columns": [
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "utente",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "collezionabile_id",
+     "type": "text",
+     "pk": true,
+     "notNull": true,
+     "fk": "collezionabile",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "data",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    }
+   ],
+   "constraints": [
+    "constraint raccoglie_pk primary key (utente_id, collezionabile_id)"
+   ],
+   "comment": "Relazione RACCOGLIE (aggiunta al modello). Scritta SOLO da record_collectible.",
+   "hasRls": true
+  },
+  {
+   "name": "salvataggio",
+   "columns": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "gen_random_uuid()"
+    },
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": false,
+     "notNull": true,
+     "fk": "utente",
+     "unique": true,
+     "def": ""
+    },
+    {
+     "name": "slot",
+     "type": "text",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": true,
+     "def": ""
+    },
+    {
+     "name": "versione",
+     "type": "int",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "capitolo_id",
+     "type": "text",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "checkpoint_id",
+     "type": "text",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "tempo_di_gioco",
+     "type": "double precision",
+     "pk": false,
+     "notNull": false,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "salvato_il_ms",
+     "type": "bigint",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "dati",
+     "type": "jsonb",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "creato_il",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    },
+    {
+     "name": "aggiornato_il",
+     "type": "timestamptz",
+     "pk": false,
+     "notNull": true,
+     "fk": null,
+     "unique": false,
+     "def": "now()"
+    }
+   ],
+   "constraints": [
+    "constraint salvataggio_utente_slot_uq unique (utente_id, slot)"
+   ],
+   "comment": "Entita' SALVATAGGIO (aggiunta al modello): progressi nel cloud, uno per utente e slot. Scritta SOLO da upsert_cloud_save.",
+   "hasRls": true
+  }
+ ],
+ "rpcs": [
+  {
+   "name": "is_username_available",
+   "comment": "true se il nickname ha un formato valido e non e' usato."
+  },
+  {
+   "name": "start_game_session",
+   "comment": "Apre una partita (inizio = now() del server). Chiude come abandoned la partita aperta precedente."
+  },
+  {
+   "name": "record_checkpoint",
+   "comment": "Registra un checkpoint (relazione ATTRAVERSA) nella partita aperta: idempotente, tempo misurato dal server, intervallo minimo da regole_difficolta. Aggiorna utente.checkpoint_id."
+  },
+  {
+   "name": "end_game_session",
+   "comment": "Chiude la partita una sola volta: durata del server, plausibilita', percorso di checkpoint (completed), classifica, tempo_di_gioco e trofei server nella stessa transazione."
+  },
+  {
+   "name": "unlock_achievement",
+   "comment": "Sblocco idempotente di un trofeo sbloccabile_dal_client (relazione OTTIENE), legato a una partita valida."
+  },
+  {
+   "name": "record_collectible",
+   "comment": "Registra un collezionabile (relazione RACCOGLIE), idempotente."
+  },
+  {
+   "name": "get_leaderboard",
+   "comment": "Classifica (all/week/month, per difficolta', per tempo o punteggio) con gli attributi derivati posizione (rank), ordine_tempo e ordine_difficolta. Pubblica, max 100 righe."
+  },
+  {
+   "name": "get_my_rank",
+   "comment": "Posizione personale nella classifica scelta, calcolata su tutti i giocatori."
+  },
+  {
+   "name": "change_username",
+   "comment": "Cambia il nickname (formato, unicita', intervallo minimo da cooldown_nickname)."
+  },
+  {
+   "name": "upsert_cloud_save",
+   "comment": "Scrive lo slot di salvataggio dell'utente corrente: vince salvato_il_ms piu' recente, max una scrittura ogni 2 s per slot (LU010), dati <= 256 KiB."
+  },
+  {
+   "name": "get_cloud_saves",
+   "comment": "Salvataggi dell'utente corrente (al massimo uno per slot)."
+  },
+  {
+   "name": "delete_cloud_save",
+   "comment": "Elimina lo slot dell'utente corrente: true se esisteva."
+  },
+  {
+   "name": "save_settings",
+   "comment": "Salva in blocco le impostazioni dell'utente (relazione MODIFICA): chiavi del catalogo impostazione, valori scalari max 64 caratteri. Restituisce quante righe ha scritto."
+  }
+ ],
+ "policies": 14,
+ "securityDefiner": 14
+}

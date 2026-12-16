@@ -1,0 +1,3769 @@
+{
+  "version": 1,
+  "kind": "er-studio-schema",
+  "savedAt": "2026-12-14T14:40:21.519Z",
+  "diagram": {
+    "meta": {
+      "name": "Project Lucid",
+      "version": 4
+    },
+    "notes": "",
+    "nodes": [
+      {
+        "id": "USER",
+        "type": "entity",
+        "label": "USER",
+        "x": 182.72723388671875,
+        "y": 99.09091186523438,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-Nickname",
+            "attributeIds": [
+              "id"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector1",
+            "relationshipId": "OTTIENE",
+            "cardinality": "(0,N)"
+          },
+          {
+            "id": "participation-connector3",
+            "relationshipId": "ENTRA",
+            "cardinality": "(0,N)"
+          },
+          {
+            "id": "participation-connector6",
+            "relationshipId": "MODIFICA",
+            "cardinality": "(0,N)"
+          },
+          {
+            "id": "participation-connector7",
+            "relationshipId": "GIOCA",
+            "cardinality": "(0,N)"
+          },
+          {
+            "id": "participation-connector11",
+            "relationshipId": "SALVA",
+            "cardinality": "(0,N)"
+          },
+          {
+            "id": "participation-connector13",
+            "relationshipId": "RACCOGLIE",
+            "cardinality": "(0,N)"
+          }
+        ]
+      },
+      {
+        "id": "email",
+        "type": "attribute",
+        "label": "email",
+        "x": 123.818115234375,
+        "y": 79.81817626953125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "id",
+        "type": "attribute",
+        "label": "id",
+        "x": 145.45452880859375,
+        "y": 49.81817626953125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "password",
+        "type": "attribute",
+        "label": "password",
+        "x": 96.36358642578125,
+        "y": 131.63638305664062,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "TROFEO",
+        "type": "entity",
+        "label": "TROFEO",
+        "x": 699.0909423828125,
+        "y": 102.72726440429688,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-task",
+            "attributeIds": [
+              "task"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector2",
+            "relationshipId": "OTTIENE",
+            "cardinality": "(0,20)"
+          }
+        ]
+      },
+      {
+        "id": "OTTIENE",
+        "type": "relationship",
+        "label": "OTTIENE",
+        "x": 410,
+        "y": 100,
+        "width": 130,
+        "height": 78
+      },
+      {
+        "id": "nickname",
+        "type": "attribute",
+        "label": "nickname",
+        "x": 174.54541015625,
+        "y": 43.454559326171875,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "avatar_id",
+        "type": "attribute",
+        "label": "avatar_id",
+        "x": 239.0908203125,
+        "y": 42.54545593261719,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "tempo_di_gioco",
+        "type": "attribute",
+        "label": "tempo_di_gioco",
+        "x": 125.45452880859375,
+        "y": 106.18182373046875,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "nome",
+        "type": "attribute",
+        "label": "nome",
+        "x": 689.0909423828125,
+        "y": 60.727264404296875,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "rank",
+        "type": "attribute",
+        "label": "rank",
+        "x": 689.0909423828125,
+        "y": 180.72726440429688,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "task",
+        "type": "attribute",
+        "label": "task",
+        "x": 829.0909423828125,
+        "y": 60.727264404296875,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "ENTRA",
+        "type": "relationship",
+        "label": "ENTRA",
+        "x": 185.45458984375,
+        "y": 234.54541015625,
+        "width": 130,
+        "height": 78
+      },
+      {
+        "id": "CLASSIFICA",
+        "type": "entity",
+        "label": "CLASSIFICA",
+        "x": 176.36370849609375,
+        "y": 387.27276611328125,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-id_2",
+            "attributeIds": [
+              "id_2"
+            ]
+          }
+        ],
+        "externalIdentifiers": [],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector4",
+            "relationshipId": "ENTRA",
+            "cardinality": "(1,1)"
+          }
+        ]
+      },
+      {
+        "id": "ordine_difficoltà",
+        "type": "attribute",
+        "label": "ordine_difficoltà",
+        "x": 138.36370849609375,
+        "y": 405.27276611328125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "ordine_tempo",
+        "type": "attribute",
+        "label": "ordine_tempo",
+        "x": 166.36370849609375,
+        "y": 465.27276611328125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "id_2",
+        "type": "attribute",
+        "label": "id",
+        "x": 236.36370849609375,
+        "y": 465.27276611328125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "checkpoint_id",
+        "type": "attribute",
+        "label": "checkpoint_id",
+        "x": 109.09075927734375,
+        "y": 159.8181915283203,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "MODIFICA",
+        "type": "relationship",
+        "label": "MODIFICA",
+        "x": 394.0909423828125,
+        "y": -52.72727966308594,
+        "width": 140,
+        "height": 78
+      },
+      {
+        "id": "IMPOSTAZIONE",
+        "type": "entity",
+        "label": "IMPOSTAZIONE",
+        "x": 696.36376953125,
+        "y": -36.3636474609375,
+        "width": 160,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-Attributo5",
+            "attributeIds": [
+              "id_3"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector5",
+            "relationshipId": "MODIFICA",
+            "cardinality": "(0,N)"
+          }
+        ]
+      },
+      {
+        "id": "id_3",
+        "type": "attribute",
+        "label": "id",
+        "x": 945.4547119140625,
+        "y": -48.3636474609375,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "categoria",
+        "type": "attribute",
+        "label": "categoria",
+        "x": 942.7274169921875,
+        "y": -23.818191528320312,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "difficoltà",
+        "type": "attribute",
+        "label": "difficoltà",
+        "x": 147.45458984375,
+        "y": 259.54541015625,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "posizione",
+        "type": "attribute",
+        "label": "posizione",
+        "x": 143.63641357421875,
+        "y": 296.1817626953125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "tempo",
+        "type": "attribute",
+        "label": "tempo",
+        "x": 326.36370849609375,
+        "y": 238.9090576171875,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "data",
+        "type": "attribute",
+        "label": "data",
+        "x": 328.18182373046875,
+        "y": 288.36358642578125,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "data_registrazione",
+        "type": "attribute",
+        "label": "data_registrazione",
+        "x": 80,
+        "y": -10,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "ultimo_cambio_nickname",
+        "type": "attribute",
+        "label": "ultimo_cambio_nickname",
+        "x": 240,
+        "y": -10,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "descrizione",
+        "type": "attribute",
+        "label": "descrizione",
+        "x": 1149,
+        "y": 60,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "punti",
+        "type": "attribute",
+        "label": "punti",
+        "x": 989,
+        "y": 60,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "nascosto",
+        "type": "attribute",
+        "label": "nascosto",
+        "x": 849,
+        "y": 180,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "sbloccabile_dal_client",
+        "type": "attribute",
+        "label": "sbloccabile_dal_client",
+        "x": 1009,
+        "y": 180,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "data_2",
+        "type": "attribute",
+        "label": "data",
+        "x": 410,
+        "y": 190,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "valore",
+        "type": "attribute",
+        "label": "valore",
+        "x": 394,
+        "y": -140,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "GIOCA",
+        "type": "relationship",
+        "label": "GIOCA",
+        "x": -120,
+        "y": 100,
+        "width": 130,
+        "height": 78
+      },
+      {
+        "id": "PARTITA",
+        "type": "entity",
+        "label": "PARTITA",
+        "x": -420,
+        "y": 100,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-id_4",
+            "attributeIds": [
+              "id_4"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector8",
+            "relationshipId": "GIOCA",
+            "cardinality": "(1,1)"
+          },
+          {
+            "id": "participation-connector9",
+            "relationshipId": "ATTRAVERSA",
+            "cardinality": "(0,N)"
+          }
+        ]
+      },
+      {
+        "id": "id_4",
+        "type": "attribute",
+        "label": "id",
+        "x": -430,
+        "y": 40,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "difficoltà_2",
+        "type": "attribute",
+        "label": "difficoltà",
+        "x": -585,
+        "y": 40,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "stato",
+        "type": "attribute",
+        "label": "stato",
+        "x": -740,
+        "y": 40,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "inizio",
+        "type": "attribute",
+        "label": "inizio",
+        "x": -895,
+        "y": 40,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "fine",
+        "type": "attribute",
+        "label": "fine",
+        "x": -1050,
+        "y": 40,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "durata",
+        "type": "attribute",
+        "label": "durata",
+        "x": -1205,
+        "y": 40,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "durata_client",
+        "type": "attribute",
+        "label": "durata_client",
+        "x": -430,
+        "y": 195,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "capitolo_3",
+        "type": "attribute",
+        "label": "capitolo",
+        "x": -585,
+        "y": 195,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "finale",
+        "type": "attribute",
+        "label": "finale",
+        "x": -740,
+        "y": 195,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "morti",
+        "type": "attribute",
+        "label": "morti",
+        "x": -895,
+        "y": 195,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "mostri",
+        "type": "attribute",
+        "label": "mostri",
+        "x": -1050,
+        "y": 195,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "ATTRAVERSA",
+        "type": "relationship",
+        "label": "ATTRAVERSA",
+        "x": -420,
+        "y": 330,
+        "width": 130,
+        "height": 78
+      },
+      {
+        "id": "CHECKPOINT",
+        "type": "entity",
+        "label": "CHECKPOINT",
+        "x": -420,
+        "y": 520,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-id_5",
+            "attributeIds": [
+              "id_5"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector10",
+            "relationshipId": "ATTRAVERSA",
+            "cardinality": "(0,N)"
+          }
+        ]
+      },
+      {
+        "id": "id_5",
+        "type": "attribute",
+        "label": "id",
+        "x": -430,
+        "y": 460,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "capitolo",
+        "type": "attribute",
+        "label": "capitolo",
+        "x": -585,
+        "y": 460,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "sequenza",
+        "type": "attribute",
+        "label": "sequenza",
+        "x": -740,
+        "y": 460,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "obbligatorio",
+        "type": "attribute",
+        "label": "obbligatorio",
+        "x": -430,
+        "y": 615,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "descrizione_2",
+        "type": "attribute",
+        "label": "descrizione",
+        "x": -585,
+        "y": 615,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "tempo_trascorso",
+        "type": "attribute",
+        "label": "tempo_trascorso",
+        "x": -430,
+        "y": 420,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "SALVA",
+        "type": "relationship",
+        "label": "SALVA",
+        "x": 182,
+        "y": -230,
+        "width": 130,
+        "height": 78
+      },
+      {
+        "id": "SALVATAGGIO",
+        "type": "entity",
+        "label": "SALVATAGGIO",
+        "x": 182,
+        "y": -430,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-id_7",
+            "attributeIds": [
+              "id_7"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector12",
+            "relationshipId": "SALVA",
+            "cardinality": "(1,1)"
+          }
+        ]
+      },
+      {
+        "id": "id_7",
+        "type": "attribute",
+        "label": "id",
+        "x": 172,
+        "y": -490,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "slot",
+        "type": "attribute",
+        "label": "slot",
+        "x": 327,
+        "y": -490,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "versione",
+        "type": "attribute",
+        "label": "versione",
+        "x": 482,
+        "y": -490,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "capitolo_id",
+        "type": "attribute",
+        "label": "capitolo_id",
+        "x": 637,
+        "y": -490,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "checkpoint_id_2",
+        "type": "attribute",
+        "label": "checkpoint_id",
+        "x": 792,
+        "y": -490,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "tempo_di_gioco_2",
+        "type": "attribute",
+        "label": "tempo_di_gioco",
+        "x": 172,
+        "y": -335,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "salvato_il_ms",
+        "type": "attribute",
+        "label": "salvato_il_ms",
+        "x": 327,
+        "y": -335,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "dati",
+        "type": "attribute",
+        "label": "dati",
+        "x": 482,
+        "y": -335,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "creato_il",
+        "type": "attribute",
+        "label": "creato_il",
+        "x": 637,
+        "y": -335,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "aggiornato_il",
+        "type": "attribute",
+        "label": "aggiornato_il",
+        "x": 792,
+        "y": -335,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "RACCOGLIE",
+        "type": "relationship",
+        "label": "RACCOGLIE",
+        "x": -150,
+        "y": -100,
+        "width": 130,
+        "height": 78
+      },
+      {
+        "id": "COLLEZIONABILE",
+        "type": "entity",
+        "label": "COLLEZIONABILE",
+        "x": -420,
+        "y": -300,
+        "width": 140,
+        "height": 64,
+        "isWeak": false,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-simple-id_6",
+            "attributeIds": [
+              "id_6"
+            ]
+          }
+        ],
+        "relationshipParticipations": [
+          {
+            "id": "participation-connector14",
+            "relationshipId": "RACCOGLIE",
+            "cardinality": "(0,N)"
+          }
+        ]
+      },
+      {
+        "id": "id_6",
+        "type": "attribute",
+        "label": "id",
+        "x": -430,
+        "y": -360,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": true,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "nome_2",
+        "type": "attribute",
+        "label": "nome",
+        "x": -585,
+        "y": -360,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "descrizione_3",
+        "type": "attribute",
+        "label": "descrizione",
+        "x": -740,
+        "y": -360,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "capitolo_2",
+        "type": "attribute",
+        "label": "capitolo",
+        "x": -430,
+        "y": -205,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "tipo",
+        "type": "attribute",
+        "label": "tipo",
+        "x": -585,
+        "y": -205,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      },
+      {
+        "id": "data_3",
+        "type": "attribute",
+        "label": "data",
+        "x": -160,
+        "y": -10,
+        "width": 150,
+        "height": 28,
+        "isIdentifier": false,
+        "isCompositeInternal": false,
+        "isMultivalued": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "attributeLink1",
+        "type": "attribute",
+        "sourceId": "email",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO1",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink2",
+        "type": "attribute",
+        "sourceId": "id",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO2",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink3",
+        "type": "attribute",
+        "sourceId": "password",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO3",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector1",
+        "type": "connector",
+        "sourceId": "USER",
+        "targetId": "OTTIENE",
+        "label": "COLLEGAMENTO1",
+        "lineStyle": "solid",
+        "participationId": "participation-connector1"
+      },
+      {
+        "id": "connector2",
+        "type": "connector",
+        "sourceId": "TROFEO",
+        "targetId": "OTTIENE",
+        "label": "COLLEGAMENTO2",
+        "lineStyle": "solid",
+        "participationId": "participation-connector2"
+      },
+      {
+        "id": "attributeLink4",
+        "type": "attribute",
+        "sourceId": "nickname",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO4",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink5",
+        "type": "attribute",
+        "sourceId": "avatar_id",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO5",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink6",
+        "type": "attribute",
+        "sourceId": "tempo_di_gioco",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO6",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink7",
+        "type": "attribute",
+        "sourceId": "nome",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO7",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink8",
+        "type": "attribute",
+        "sourceId": "rank",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO8",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink9",
+        "type": "attribute",
+        "sourceId": "task",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO9",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector3",
+        "type": "connector",
+        "sourceId": "USER",
+        "targetId": "ENTRA",
+        "label": "COLLEGAMENTO3",
+        "lineStyle": "solid",
+        "participationId": "participation-connector3"
+      },
+      {
+        "id": "connector4",
+        "type": "connector",
+        "sourceId": "CLASSIFICA",
+        "targetId": "ENTRA",
+        "label": "COLLEGAMENTO4",
+        "lineStyle": "solid",
+        "participationId": "participation-connector4"
+      },
+      {
+        "id": "attributeLink10",
+        "type": "attribute",
+        "sourceId": "ordine_difficoltà",
+        "targetId": "CLASSIFICA",
+        "label": "COLLEGAMENTO_ATTRIBUTO10",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink11",
+        "type": "attribute",
+        "sourceId": "ordine_tempo",
+        "targetId": "CLASSIFICA",
+        "label": "COLLEGAMENTO_ATTRIBUTO11",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink13",
+        "type": "attribute",
+        "sourceId": "id_2",
+        "targetId": "CLASSIFICA",
+        "label": "COLLEGAMENTO_ATTRIBUTO13",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink14",
+        "type": "attribute",
+        "sourceId": "checkpoint_id",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO14",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector5",
+        "type": "connector",
+        "sourceId": "IMPOSTAZIONE",
+        "targetId": "MODIFICA",
+        "label": "COLLEGAMENTO5",
+        "lineStyle": "solid",
+        "participationId": "participation-connector5"
+      },
+      {
+        "id": "connector6",
+        "type": "connector",
+        "sourceId": "USER",
+        "targetId": "MODIFICA",
+        "label": "COLLEGAMENTO6",
+        "lineStyle": "solid",
+        "participationId": "participation-connector6"
+      },
+      {
+        "id": "attributeLink15",
+        "type": "attribute",
+        "sourceId": "id_3",
+        "targetId": "IMPOSTAZIONE",
+        "label": "COLLEGAMENTO_ATTRIBUTO15",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink16",
+        "type": "attribute",
+        "sourceId": "categoria",
+        "targetId": "IMPOSTAZIONE",
+        "label": "COLLEGAMENTO_ATTRIBUTO16",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink17",
+        "type": "attribute",
+        "sourceId": "difficoltà",
+        "targetId": "ENTRA",
+        "label": "COLLEGAMENTO_ATTRIBUTO17",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink18",
+        "type": "attribute",
+        "sourceId": "posizione",
+        "targetId": "ENTRA",
+        "label": "COLLEGAMENTO_ATTRIBUTO18",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink19",
+        "type": "attribute",
+        "sourceId": "tempo",
+        "targetId": "ENTRA",
+        "label": "COLLEGAMENTO_ATTRIBUTO19",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink20",
+        "type": "attribute",
+        "sourceId": "data",
+        "targetId": "ENTRA",
+        "label": "COLLEGAMENTO_ATTRIBUTO20",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink21",
+        "type": "attribute",
+        "sourceId": "data_registrazione",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO21",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink22",
+        "type": "attribute",
+        "sourceId": "ultimo_cambio_nickname",
+        "targetId": "USER",
+        "label": "COLLEGAMENTO_ATTRIBUTO22",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink23",
+        "type": "attribute",
+        "sourceId": "descrizione",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO23",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink24",
+        "type": "attribute",
+        "sourceId": "punti",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO24",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink25",
+        "type": "attribute",
+        "sourceId": "nascosto",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO25",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink26",
+        "type": "attribute",
+        "sourceId": "sbloccabile_dal_client",
+        "targetId": "TROFEO",
+        "label": "COLLEGAMENTO_ATTRIBUTO26",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink27",
+        "type": "attribute",
+        "sourceId": "data_2",
+        "targetId": "OTTIENE",
+        "label": "COLLEGAMENTO_ATTRIBUTO27",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink28",
+        "type": "attribute",
+        "sourceId": "valore",
+        "targetId": "MODIFICA",
+        "label": "COLLEGAMENTO_ATTRIBUTO28",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink29",
+        "type": "attribute",
+        "sourceId": "id_4",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO29",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink30",
+        "type": "attribute",
+        "sourceId": "difficoltà_2",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO30",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink31",
+        "type": "attribute",
+        "sourceId": "stato",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO31",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink32",
+        "type": "attribute",
+        "sourceId": "inizio",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO32",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink33",
+        "type": "attribute",
+        "sourceId": "fine",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO33",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink34",
+        "type": "attribute",
+        "sourceId": "durata",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO34",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink35",
+        "type": "attribute",
+        "sourceId": "durata_client",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO35",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink36",
+        "type": "attribute",
+        "sourceId": "capitolo_3",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO36",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink37",
+        "type": "attribute",
+        "sourceId": "finale",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO37",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink38",
+        "type": "attribute",
+        "sourceId": "morti",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO38",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink39",
+        "type": "attribute",
+        "sourceId": "mostri",
+        "targetId": "PARTITA",
+        "label": "COLLEGAMENTO_ATTRIBUTO39",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector7",
+        "type": "connector",
+        "sourceId": "USER",
+        "targetId": "GIOCA",
+        "label": "COLLEGAMENTO7",
+        "lineStyle": "solid",
+        "participationId": "participation-connector7"
+      },
+      {
+        "id": "connector8",
+        "type": "connector",
+        "sourceId": "PARTITA",
+        "targetId": "GIOCA",
+        "label": "COLLEGAMENTO8",
+        "lineStyle": "solid",
+        "participationId": "participation-connector8"
+      },
+      {
+        "id": "attributeLink40",
+        "type": "attribute",
+        "sourceId": "id_5",
+        "targetId": "CHECKPOINT",
+        "label": "COLLEGAMENTO_ATTRIBUTO40",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink41",
+        "type": "attribute",
+        "sourceId": "capitolo",
+        "targetId": "CHECKPOINT",
+        "label": "COLLEGAMENTO_ATTRIBUTO41",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink42",
+        "type": "attribute",
+        "sourceId": "sequenza",
+        "targetId": "CHECKPOINT",
+        "label": "COLLEGAMENTO_ATTRIBUTO42",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink43",
+        "type": "attribute",
+        "sourceId": "obbligatorio",
+        "targetId": "CHECKPOINT",
+        "label": "COLLEGAMENTO_ATTRIBUTO43",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink44",
+        "type": "attribute",
+        "sourceId": "descrizione_2",
+        "targetId": "CHECKPOINT",
+        "label": "COLLEGAMENTO_ATTRIBUTO44",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink45",
+        "type": "attribute",
+        "sourceId": "tempo_trascorso",
+        "targetId": "ATTRAVERSA",
+        "label": "COLLEGAMENTO_ATTRIBUTO45",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector9",
+        "type": "connector",
+        "sourceId": "PARTITA",
+        "targetId": "ATTRAVERSA",
+        "label": "COLLEGAMENTO9",
+        "lineStyle": "solid",
+        "participationId": "participation-connector9"
+      },
+      {
+        "id": "connector10",
+        "type": "connector",
+        "sourceId": "CHECKPOINT",
+        "targetId": "ATTRAVERSA",
+        "label": "COLLEGAMENTO10",
+        "lineStyle": "solid",
+        "participationId": "participation-connector10"
+      },
+      {
+        "id": "attributeLink46",
+        "type": "attribute",
+        "sourceId": "id_7",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO46",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink47",
+        "type": "attribute",
+        "sourceId": "slot",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO47",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink48",
+        "type": "attribute",
+        "sourceId": "versione",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO48",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink49",
+        "type": "attribute",
+        "sourceId": "capitolo_id",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO49",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink50",
+        "type": "attribute",
+        "sourceId": "checkpoint_id_2",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO50",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink51",
+        "type": "attribute",
+        "sourceId": "tempo_di_gioco_2",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO51",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink52",
+        "type": "attribute",
+        "sourceId": "salvato_il_ms",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO52",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink53",
+        "type": "attribute",
+        "sourceId": "dati",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO53",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink54",
+        "type": "attribute",
+        "sourceId": "creato_il",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO54",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink55",
+        "type": "attribute",
+        "sourceId": "aggiornato_il",
+        "targetId": "SALVATAGGIO",
+        "label": "COLLEGAMENTO_ATTRIBUTO55",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector11",
+        "type": "connector",
+        "sourceId": "USER",
+        "targetId": "SALVA",
+        "label": "COLLEGAMENTO11",
+        "lineStyle": "solid",
+        "participationId": "participation-connector11"
+      },
+      {
+        "id": "connector12",
+        "type": "connector",
+        "sourceId": "SALVATAGGIO",
+        "targetId": "SALVA",
+        "label": "COLLEGAMENTO12",
+        "lineStyle": "solid",
+        "participationId": "participation-connector12"
+      },
+      {
+        "id": "attributeLink56",
+        "type": "attribute",
+        "sourceId": "id_6",
+        "targetId": "COLLEZIONABILE",
+        "label": "COLLEGAMENTO_ATTRIBUTO56",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink57",
+        "type": "attribute",
+        "sourceId": "nome_2",
+        "targetId": "COLLEZIONABILE",
+        "label": "COLLEGAMENTO_ATTRIBUTO57",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink58",
+        "type": "attribute",
+        "sourceId": "descrizione_3",
+        "targetId": "COLLEZIONABILE",
+        "label": "COLLEGAMENTO_ATTRIBUTO58",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink59",
+        "type": "attribute",
+        "sourceId": "capitolo_2",
+        "targetId": "COLLEZIONABILE",
+        "label": "COLLEGAMENTO_ATTRIBUTO59",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink60",
+        "type": "attribute",
+        "sourceId": "tipo",
+        "targetId": "COLLEZIONABILE",
+        "label": "COLLEGAMENTO_ATTRIBUTO60",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "attributeLink61",
+        "type": "attribute",
+        "sourceId": "data_3",
+        "targetId": "RACCOGLIE",
+        "label": "COLLEGAMENTO_ATTRIBUTO61",
+        "lineStyle": "solid"
+      },
+      {
+        "id": "connector13",
+        "type": "connector",
+        "sourceId": "USER",
+        "targetId": "RACCOGLIE",
+        "label": "COLLEGAMENTO13",
+        "lineStyle": "solid",
+        "participationId": "participation-connector13"
+      },
+      {
+        "id": "connector14",
+        "type": "connector",
+        "sourceId": "COLLEZIONABILE",
+        "targetId": "RACCOGLIE",
+        "label": "COLLEGAMENTO14",
+        "lineStyle": "solid",
+        "participationId": "participation-connector14"
+      }
+    ],
+    "generalizationGroups": []
+  },
+  "translationWorkspace": {
+    "sourceDiagram": {
+      "meta": {
+        "name": "Project Lucid",
+        "version": 3
+      },
+      "notes": "",
+      "nodes": [
+        {
+          "id": "USER",
+          "type": "entity",
+          "label": "USER",
+          "x": 182.72723388671875,
+          "y": 99.09091186523438,
+          "width": 140,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-Nickname",
+              "attributeIds": [
+                "id"
+              ]
+            }
+          ],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector1",
+              "relationshipId": "OTTIENE",
+              "cardinality": "(0,N)"
+            },
+            {
+              "id": "participation-connector3",
+              "relationshipId": "ENTRA",
+              "cardinality": "(0,N)"
+            },
+            {
+              "id": "participation-connector6",
+              "relationshipId": "MODIFICA",
+              "cardinality": "(0,N)"
+            }
+          ]
+        },
+        {
+          "id": "email",
+          "type": "attribute",
+          "label": "email",
+          "x": 123.818115234375,
+          "y": 79.81817626953125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "id",
+          "type": "attribute",
+          "label": "id",
+          "x": 145.45452880859375,
+          "y": 49.81817626953125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "password",
+          "type": "attribute",
+          "label": "password",
+          "x": 96.36358642578125,
+          "y": 131.63638305664062,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "TROFEO",
+          "type": "entity",
+          "label": "TROFEO",
+          "x": 699.0909423828125,
+          "y": 102.72726440429688,
+          "width": 140,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-task",
+              "attributeIds": [
+                "task"
+              ]
+            }
+          ],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector2",
+              "relationshipId": "OTTIENE",
+              "cardinality": "(0,20)"
+            }
+          ]
+        },
+        {
+          "id": "OTTIENE",
+          "type": "relationship",
+          "label": "OTTIENE",
+          "x": 410,
+          "y": 100,
+          "width": 130,
+          "height": 78
+        },
+        {
+          "id": "nickname",
+          "type": "attribute",
+          "label": "nickname",
+          "x": 174.54541015625,
+          "y": 43.454559326171875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "avatar_id",
+          "type": "attribute",
+          "label": "avatar_id",
+          "x": 239.0908203125,
+          "y": 42.54545593261719,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "tempo_di_gioco",
+          "type": "attribute",
+          "label": "tempo_di_gioco",
+          "x": 125.45452880859375,
+          "y": 106.18182373046875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "nome",
+          "type": "attribute",
+          "label": "nome",
+          "x": 689.0909423828125,
+          "y": 60.727264404296875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "rank",
+          "type": "attribute",
+          "label": "rank",
+          "x": 689.0909423828125,
+          "y": 180.72726440429688,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "task",
+          "type": "attribute",
+          "label": "task",
+          "x": 829.0909423828125,
+          "y": 60.727264404296875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "ENTRA",
+          "type": "relationship",
+          "label": "ENTRA",
+          "x": 185.45458984375,
+          "y": 234.54541015625,
+          "width": 130,
+          "height": 78
+        },
+        {
+          "id": "CLASSIFICA",
+          "type": "entity",
+          "label": "CLASSIFICA",
+          "x": 176.36370849609375,
+          "y": 387.27276611328125,
+          "width": 140,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-id_2",
+              "attributeIds": [
+                "id_2"
+              ]
+            }
+          ],
+          "externalIdentifiers": [],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector4",
+              "relationshipId": "ENTRA",
+              "cardinality": "(1,1)"
+            }
+          ]
+        },
+        {
+          "id": "ordine_difficoltà",
+          "type": "attribute",
+          "label": "ordine_difficoltà",
+          "x": 138.36370849609375,
+          "y": 405.27276611328125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "ordine_tempo",
+          "type": "attribute",
+          "label": "ordine_tempo",
+          "x": 166.36370849609375,
+          "y": 465.27276611328125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "id_2",
+          "type": "attribute",
+          "label": "id",
+          "x": 236.36370849609375,
+          "y": 465.27276611328125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "checkpoint_id",
+          "type": "attribute",
+          "label": "checkpoint_id",
+          "x": 109.09075927734375,
+          "y": 159.8181915283203,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "MODIFICA",
+          "type": "relationship",
+          "label": "MODIFICA",
+          "x": 394.0909423828125,
+          "y": -52.72727966308594,
+          "width": 140,
+          "height": 78
+        },
+        {
+          "id": "IMPOSTAZIONE",
+          "type": "entity",
+          "label": "IMPOSTAZIONE",
+          "x": 696.36376953125,
+          "y": -36.3636474609375,
+          "width": 160,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-Attributo5",
+              "attributeIds": [
+                "id_3"
+              ]
+            }
+          ],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector5",
+              "relationshipId": "MODIFICA",
+              "cardinality": "(0,N)"
+            }
+          ]
+        },
+        {
+          "id": "id_3",
+          "type": "attribute",
+          "label": "id",
+          "x": 945.4547119140625,
+          "y": -48.3636474609375,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "categoria",
+          "type": "attribute",
+          "label": "categoria",
+          "x": 942.7274169921875,
+          "y": -23.818191528320312,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "difficoltà",
+          "type": "attribute",
+          "label": "difficoltà",
+          "x": 147.45458984375,
+          "y": 259.54541015625,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "posizione",
+          "type": "attribute",
+          "label": "posizione",
+          "x": 143.63641357421875,
+          "y": 296.1817626953125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "tempo",
+          "type": "attribute",
+          "label": "tempo",
+          "x": 326.36370849609375,
+          "y": 238.9090576171875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "data",
+          "type": "attribute",
+          "label": "data",
+          "x": 328.18182373046875,
+          "y": 288.36358642578125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "attributeLink1",
+          "type": "attribute",
+          "sourceId": "email",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO1",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink2",
+          "type": "attribute",
+          "sourceId": "id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO2",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink3",
+          "type": "attribute",
+          "sourceId": "password",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO3",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "connector1",
+          "type": "connector",
+          "sourceId": "USER",
+          "targetId": "OTTIENE",
+          "label": "COLLEGAMENTO1",
+          "lineStyle": "solid",
+          "participationId": "participation-connector1"
+        },
+        {
+          "id": "connector2",
+          "type": "connector",
+          "sourceId": "TROFEO",
+          "targetId": "OTTIENE",
+          "label": "COLLEGAMENTO2",
+          "lineStyle": "solid",
+          "participationId": "participation-connector2"
+        },
+        {
+          "id": "attributeLink4",
+          "type": "attribute",
+          "sourceId": "nickname",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO4",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink5",
+          "type": "attribute",
+          "sourceId": "avatar_id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO5",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink6",
+          "type": "attribute",
+          "sourceId": "tempo_di_gioco",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO6",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink7",
+          "type": "attribute",
+          "sourceId": "nome",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO7",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink8",
+          "type": "attribute",
+          "sourceId": "rank",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO8",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink9",
+          "type": "attribute",
+          "sourceId": "task",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO9",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "connector3",
+          "type": "connector",
+          "sourceId": "USER",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO3",
+          "lineStyle": "solid",
+          "participationId": "participation-connector3"
+        },
+        {
+          "id": "connector4",
+          "type": "connector",
+          "sourceId": "CLASSIFICA",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO4",
+          "lineStyle": "solid",
+          "participationId": "participation-connector4"
+        },
+        {
+          "id": "attributeLink10",
+          "type": "attribute",
+          "sourceId": "ordine_difficoltà",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO10",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink11",
+          "type": "attribute",
+          "sourceId": "ordine_tempo",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO11",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink13",
+          "type": "attribute",
+          "sourceId": "id_2",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO13",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink14",
+          "type": "attribute",
+          "sourceId": "checkpoint_id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO14",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "connector5",
+          "type": "connector",
+          "sourceId": "IMPOSTAZIONE",
+          "targetId": "MODIFICA",
+          "label": "COLLEGAMENTO5",
+          "lineStyle": "solid",
+          "participationId": "participation-connector5"
+        },
+        {
+          "id": "connector6",
+          "type": "connector",
+          "sourceId": "USER",
+          "targetId": "MODIFICA",
+          "label": "COLLEGAMENTO6",
+          "lineStyle": "solid",
+          "participationId": "participation-connector6"
+        },
+        {
+          "id": "attributeLink15",
+          "type": "attribute",
+          "sourceId": "id_3",
+          "targetId": "IMPOSTAZIONE",
+          "label": "COLLEGAMENTO_ATTRIBUTO15",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink16",
+          "type": "attribute",
+          "sourceId": "categoria",
+          "targetId": "IMPOSTAZIONE",
+          "label": "COLLEGAMENTO_ATTRIBUTO16",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink17",
+          "type": "attribute",
+          "sourceId": "difficoltà",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO17",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink18",
+          "type": "attribute",
+          "sourceId": "posizione",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO18",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink19",
+          "type": "attribute",
+          "sourceId": "tempo",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO19",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink20",
+          "type": "attribute",
+          "sourceId": "data",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO20",
+          "lineStyle": "solid"
+        }
+      ],
+      "generalizationGroups": []
+    },
+    "translatedDiagram": {
+      "meta": {
+        "name": "Project Lucid",
+        "version": 3
+      },
+      "notes": "",
+      "nodes": [
+        {
+          "id": "USER",
+          "type": "entity",
+          "label": "USER",
+          "x": 182.72723388671875,
+          "y": 99.09091186523438,
+          "width": 140,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-Nickname",
+              "attributeIds": [
+                "id"
+              ]
+            }
+          ],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector1",
+              "relationshipId": "OTTIENE",
+              "cardinality": "(0,N)"
+            },
+            {
+              "id": "participation-connector3",
+              "relationshipId": "ENTRA",
+              "cardinality": "(0,N)"
+            },
+            {
+              "id": "participation-connector6",
+              "relationshipId": "MODIFICA",
+              "cardinality": "(0,N)"
+            }
+          ]
+        },
+        {
+          "id": "email",
+          "type": "attribute",
+          "label": "email",
+          "x": 123.818115234375,
+          "y": 79.81817626953125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "id",
+          "type": "attribute",
+          "label": "id",
+          "x": 145.45452880859375,
+          "y": 49.81817626953125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "password",
+          "type": "attribute",
+          "label": "password",
+          "x": 96.36358642578125,
+          "y": 131.63638305664062,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "TROFEO",
+          "type": "entity",
+          "label": "TROFEO",
+          "x": 699.0909423828125,
+          "y": 102.72726440429688,
+          "width": 140,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-task",
+              "attributeIds": [
+                "task"
+              ]
+            }
+          ],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector2",
+              "relationshipId": "OTTIENE",
+              "cardinality": "(0,20)"
+            }
+          ]
+        },
+        {
+          "id": "OTTIENE",
+          "type": "relationship",
+          "label": "OTTIENE",
+          "x": 410,
+          "y": 100,
+          "width": 130,
+          "height": 78
+        },
+        {
+          "id": "nickname",
+          "type": "attribute",
+          "label": "nickname",
+          "x": 174.54541015625,
+          "y": 43.454559326171875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "avatar_id",
+          "type": "attribute",
+          "label": "avatar_id",
+          "x": 239.0908203125,
+          "y": 42.54545593261719,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "tempo_di_gioco",
+          "type": "attribute",
+          "label": "tempo_di_gioco",
+          "x": 125.45452880859375,
+          "y": 106.18182373046875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "nome",
+          "type": "attribute",
+          "label": "nome",
+          "x": 689.0909423828125,
+          "y": 60.727264404296875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "rank",
+          "type": "attribute",
+          "label": "rank",
+          "x": 689.0909423828125,
+          "y": 180.72726440429688,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "task",
+          "type": "attribute",
+          "label": "task",
+          "x": 829.0909423828125,
+          "y": 60.727264404296875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "ENTRA",
+          "type": "relationship",
+          "label": "ENTRA",
+          "x": 185.45458984375,
+          "y": 234.54541015625,
+          "width": 130,
+          "height": 78
+        },
+        {
+          "id": "CLASSIFICA",
+          "type": "entity",
+          "label": "CLASSIFICA",
+          "x": 176.36370849609375,
+          "y": 387.27276611328125,
+          "width": 140,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-id_2",
+              "attributeIds": [
+                "id_2"
+              ]
+            }
+          ],
+          "externalIdentifiers": [],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector4",
+              "relationshipId": "ENTRA",
+              "cardinality": "(1,1)"
+            }
+          ]
+        },
+        {
+          "id": "ordine_difficoltà",
+          "type": "attribute",
+          "label": "ordine_difficoltà",
+          "x": 138.36370849609375,
+          "y": 405.27276611328125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "ordine_tempo",
+          "type": "attribute",
+          "label": "ordine_tempo",
+          "x": 166.36370849609375,
+          "y": 465.27276611328125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "id_2",
+          "type": "attribute",
+          "label": "id",
+          "x": 236.36370849609375,
+          "y": 465.27276611328125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "checkpoint_id",
+          "type": "attribute",
+          "label": "checkpoint_id",
+          "x": 109.09075927734375,
+          "y": 159.8181915283203,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "MODIFICA",
+          "type": "relationship",
+          "label": "MODIFICA",
+          "x": 394.0909423828125,
+          "y": -52.72727966308594,
+          "width": 140,
+          "height": 78
+        },
+        {
+          "id": "IMPOSTAZIONE",
+          "type": "entity",
+          "label": "IMPOSTAZIONE",
+          "x": 696.36376953125,
+          "y": -36.3636474609375,
+          "width": 160,
+          "height": 64,
+          "isWeak": false,
+          "internalIdentifiers": [
+            {
+              "id": "internalIdentifier-simple-Attributo5",
+              "attributeIds": [
+                "id_3"
+              ]
+            }
+          ],
+          "relationshipParticipations": [
+            {
+              "id": "participation-connector5",
+              "relationshipId": "MODIFICA",
+              "cardinality": "(0,N)"
+            }
+          ]
+        },
+        {
+          "id": "id_3",
+          "type": "attribute",
+          "label": "id",
+          "x": 945.4547119140625,
+          "y": -48.3636474609375,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": true,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "categoria",
+          "type": "attribute",
+          "label": "categoria",
+          "x": 942.7274169921875,
+          "y": -23.818191528320312,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "difficoltà",
+          "type": "attribute",
+          "label": "difficoltà",
+          "x": 147.45458984375,
+          "y": 259.54541015625,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "posizione",
+          "type": "attribute",
+          "label": "posizione",
+          "x": 143.63641357421875,
+          "y": 296.1817626953125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "tempo",
+          "type": "attribute",
+          "label": "tempo",
+          "x": 326.36370849609375,
+          "y": 238.9090576171875,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        },
+        {
+          "id": "data",
+          "type": "attribute",
+          "label": "data",
+          "x": 328.18182373046875,
+          "y": 288.36358642578125,
+          "width": 150,
+          "height": 28,
+          "isIdentifier": false,
+          "isCompositeInternal": false,
+          "isMultivalued": false
+        }
+      ],
+      "edges": [
+        {
+          "id": "attributeLink1",
+          "type": "attribute",
+          "sourceId": "email",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO1",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink2",
+          "type": "attribute",
+          "sourceId": "id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO2",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink3",
+          "type": "attribute",
+          "sourceId": "password",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO3",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "connector1",
+          "type": "connector",
+          "sourceId": "USER",
+          "targetId": "OTTIENE",
+          "label": "COLLEGAMENTO1",
+          "lineStyle": "solid",
+          "participationId": "participation-connector1"
+        },
+        {
+          "id": "connector2",
+          "type": "connector",
+          "sourceId": "TROFEO",
+          "targetId": "OTTIENE",
+          "label": "COLLEGAMENTO2",
+          "lineStyle": "solid",
+          "participationId": "participation-connector2"
+        },
+        {
+          "id": "attributeLink4",
+          "type": "attribute",
+          "sourceId": "nickname",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO4",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink5",
+          "type": "attribute",
+          "sourceId": "avatar_id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO5",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink6",
+          "type": "attribute",
+          "sourceId": "tempo_di_gioco",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO6",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink7",
+          "type": "attribute",
+          "sourceId": "nome",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO7",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink8",
+          "type": "attribute",
+          "sourceId": "rank",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO8",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink9",
+          "type": "attribute",
+          "sourceId": "task",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO9",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "connector3",
+          "type": "connector",
+          "sourceId": "USER",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO3",
+          "lineStyle": "solid",
+          "participationId": "participation-connector3"
+        },
+        {
+          "id": "connector4",
+          "type": "connector",
+          "sourceId": "CLASSIFICA",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO4",
+          "lineStyle": "solid",
+          "participationId": "participation-connector4"
+        },
+        {
+          "id": "attributeLink10",
+          "type": "attribute",
+          "sourceId": "ordine_difficoltà",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO10",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink11",
+          "type": "attribute",
+          "sourceId": "ordine_tempo",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO11",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink13",
+          "type": "attribute",
+          "sourceId": "id_2",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO13",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink14",
+          "type": "attribute",
+          "sourceId": "checkpoint_id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO14",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "connector5",
+          "type": "connector",
+          "sourceId": "IMPOSTAZIONE",
+          "targetId": "MODIFICA",
+          "label": "COLLEGAMENTO5",
+          "lineStyle": "solid",
+          "participationId": "participation-connector5"
+        },
+        {
+          "id": "connector6",
+          "type": "connector",
+          "sourceId": "USER",
+          "targetId": "MODIFICA",
+          "label": "COLLEGAMENTO6",
+          "lineStyle": "solid",
+          "participationId": "participation-connector6"
+        },
+        {
+          "id": "attributeLink15",
+          "type": "attribute",
+          "sourceId": "id_3",
+          "targetId": "IMPOSTAZIONE",
+          "label": "COLLEGAMENTO_ATTRIBUTO15",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink16",
+          "type": "attribute",
+          "sourceId": "categoria",
+          "targetId": "IMPOSTAZIONE",
+          "label": "COLLEGAMENTO_ATTRIBUTO16",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink17",
+          "type": "attribute",
+          "sourceId": "difficoltà",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO17",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink18",
+          "type": "attribute",
+          "sourceId": "posizione",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO18",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink19",
+          "type": "attribute",
+          "sourceId": "tempo",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO19",
+          "lineStyle": "solid"
+        },
+        {
+          "id": "attributeLink20",
+          "type": "attribute",
+          "sourceId": "data",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO20",
+          "lineStyle": "solid"
+        }
+      ],
+      "generalizationGroups": []
+    },
+    "translation": {
+      "meta": {
+        "createdAt": "2026-12-14T13:54:57.599Z",
+        "updatedAt": "2026-12-14T14:13:21.833Z",
+        "sourceSignature": "{\"meta\":{\"name\":\"Project Lucid\",\"version\":3},\"nodes\":[{\"id\":\"avatar_id\",\"type\":\"attribute\",\"label\":\"avatar_id\",\"x\":239.0908203125,\"y\":42.54545593261719,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"categoria\",\"type\":\"attribute\",\"label\":\"categoria\",\"x\":942.7274169921875,\"y\":-23.818191528320312,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"checkpoint_id\",\"type\":\"attribute\",\"label\":\"checkpoint_id\",\"x\":109.09075927734375,\"y\":159.8181915283203,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"CLASSIFICA\",\"type\":\"entity\",\"label\":\"CLASSIFICA\",\"x\":176.36370849609375,\"y\":387.27276611328125,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-id_2\",\"attributeIds\":[\"id_2\"]}],\"externalIdentifiers\":[],\"relationshipParticipations\":[{\"id\":\"participation-connector4\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(1,1)\"}]},{\"id\":\"data\",\"type\":\"attribute\",\"label\":\"data\",\"x\":328.18182373046875,\"y\":288.36358642578125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"difficoltà\",\"type\":\"attribute\",\"label\":\"difficoltà\",\"x\":147.45458984375,\"y\":259.54541015625,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"email\",\"type\":\"attribute\",\"label\":\"email\",\"x\":123.818115234375,\"y\":79.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ENTRA\",\"type\":\"relationship\",\"label\":\"ENTRA\",\"x\":185.45458984375,\"y\":234.54541015625,\"width\":130,\"height\":78},{\"id\":\"id\",\"type\":\"attribute\",\"label\":\"id\",\"x\":145.45452880859375,\"y\":49.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_2\",\"type\":\"attribute\",\"label\":\"id\",\"x\":236.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_3\",\"type\":\"attribute\",\"label\":\"id\",\"x\":945.4547119140625,\"y\":-48.3636474609375,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"IMPOSTAZIONE\",\"type\":\"entity\",\"label\":\"IMPOSTAZIONE\",\"x\":696.36376953125,\"y\":-36.3636474609375,\"width\":160,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Attributo5\",\"attributeIds\":[\"id_3\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector5\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]},{\"id\":\"MODIFICA\",\"type\":\"relationship\",\"label\":\"MODIFICA\",\"x\":394.0909423828125,\"y\":-52.72727966308594,\"width\":140,\"height\":78},{\"id\":\"nickname\",\"type\":\"attribute\",\"label\":\"nickname\",\"x\":174.54541015625,\"y\":43.454559326171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"nome\",\"type\":\"attribute\",\"label\":\"nome\",\"x\":689.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_difficoltà\",\"type\":\"attribute\",\"label\":\"ordine_difficoltà\",\"x\":138.36370849609375,\"y\":405.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_tempo\",\"type\":\"attribute\",\"label\":\"ordine_tempo\",\"x\":166.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"OTTIENE\",\"type\":\"relationship\",\"label\":\"OTTIENE\",\"x\":410,\"y\":100,\"width\":130,\"height\":78},{\"id\":\"password\",\"type\":\"attribute\",\"label\":\"password\",\"x\":96.36358642578125,\"y\":131.63638305664062,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"posizione\",\"type\":\"attribute\",\"label\":\"posizione\",\"x\":143.63641357421875,\"y\":296.1817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"rank\",\"type\":\"attribute\",\"label\":\"rank\",\"x\":689.0909423828125,\"y\":180.72726440429688,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"task\",\"type\":\"attribute\",\"label\":\"task\",\"x\":829.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo\",\"type\":\"attribute\",\"label\":\"tempo\",\"x\":326.36370849609375,\"y\":238.9090576171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo_di_gioco\",\"type\":\"attribute\",\"label\":\"tempo_di_gioco\",\"x\":125.45452880859375,\"y\":106.18182373046875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"TROFEO\",\"type\":\"entity\",\"label\":\"TROFEO\",\"x\":699.0909423828125,\"y\":102.72726440429688,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-task\",\"attributeIds\":[\"task\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector2\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,20)\"}]},{\"id\":\"USER\",\"type\":\"entity\",\"label\":\"USER\",\"x\":182.72723388671875,\"y\":99.09091186523438,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Nickname\",\"attributeIds\":[\"id\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector1\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector3\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector6\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]}],\"edges\":[{\"id\":\"attributeLink1\",\"type\":\"attribute\",\"sourceId\":\"email\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO1\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink10\",\"type\":\"attribute\",\"sourceId\":\"ordine_difficoltà\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO10\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink11\",\"type\":\"attribute\",\"sourceId\":\"ordine_tempo\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO11\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink13\",\"type\":\"attribute\",\"sourceId\":\"id_2\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO13\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink14\",\"type\":\"attribute\",\"sourceId\":\"checkpoint_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO14\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink15\",\"type\":\"attribute\",\"sourceId\":\"id_3\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO15\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink16\",\"type\":\"attribute\",\"sourceId\":\"categoria\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO16\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink17\",\"type\":\"attribute\",\"sourceId\":\"difficoltà\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO17\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink18\",\"type\":\"attribute\",\"sourceId\":\"posizione\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO18\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink19\",\"type\":\"attribute\",\"sourceId\":\"tempo\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO19\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink2\",\"type\":\"attribute\",\"sourceId\":\"id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO2\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink20\",\"type\":\"attribute\",\"sourceId\":\"data\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO20\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink3\",\"type\":\"attribute\",\"sourceId\":\"password\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO3\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink4\",\"type\":\"attribute\",\"sourceId\":\"nickname\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO4\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink5\",\"type\":\"attribute\",\"sourceId\":\"avatar_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO5\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink6\",\"type\":\"attribute\",\"sourceId\":\"tempo_di_gioco\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO6\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink7\",\"type\":\"attribute\",\"sourceId\":\"nome\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO7\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink8\",\"type\":\"attribute\",\"sourceId\":\"rank\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO8\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink9\",\"type\":\"attribute\",\"sourceId\":\"task\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO9\",\"lineStyle\":\"solid\"},{\"id\":\"connector1\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO1\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector1\"},{\"id\":\"connector2\",\"type\":\"connector\",\"sourceId\":\"TROFEO\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO2\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector2\"},{\"id\":\"connector3\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO3\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector3\"},{\"id\":\"connector4\",\"type\":\"connector\",\"sourceId\":\"CLASSIFICA\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO4\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector4\"},{\"id\":\"connector5\",\"type\":\"connector\",\"sourceId\":\"IMPOSTAZIONE\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO5\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector5\"},{\"id\":\"connector6\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO6\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector6\"}]}"
+      },
+      "decisions": [],
+      "mappings": [],
+      "conflicts": []
+    }
+  },
+  "logicalWorkspace": {
+    "model": {
+      "meta": {
+        "name": "Project Lucid (traduzione logica)",
+        "generatedAt": "2026-12-14T14:13:21.834Z",
+        "sourceDiagramVersion": 3,
+        "sourceSignature": "{\"meta\":{\"name\":\"Project Lucid\",\"version\":3},\"nodes\":[{\"id\":\"avatar_id\",\"type\":\"attribute\",\"label\":\"avatar_id\",\"x\":239.0908203125,\"y\":42.54545593261719,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"categoria\",\"type\":\"attribute\",\"label\":\"categoria\",\"x\":942.7274169921875,\"y\":-23.818191528320312,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"checkpoint_id\",\"type\":\"attribute\",\"label\":\"checkpoint_id\",\"x\":109.09075927734375,\"y\":159.8181915283203,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"CLASSIFICA\",\"type\":\"entity\",\"label\":\"CLASSIFICA\",\"x\":176.36370849609375,\"y\":387.27276611328125,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-id_2\",\"attributeIds\":[\"id_2\"]}],\"externalIdentifiers\":[],\"relationshipParticipations\":[{\"id\":\"participation-connector4\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(1,1)\"}]},{\"id\":\"data\",\"type\":\"attribute\",\"label\":\"data\",\"x\":328.18182373046875,\"y\":288.36358642578125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"difficoltà\",\"type\":\"attribute\",\"label\":\"difficoltà\",\"x\":147.45458984375,\"y\":259.54541015625,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"email\",\"type\":\"attribute\",\"label\":\"email\",\"x\":123.818115234375,\"y\":79.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ENTRA\",\"type\":\"relationship\",\"label\":\"ENTRA\",\"x\":185.45458984375,\"y\":234.54541015625,\"width\":130,\"height\":78},{\"id\":\"id\",\"type\":\"attribute\",\"label\":\"id\",\"x\":145.45452880859375,\"y\":49.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_2\",\"type\":\"attribute\",\"label\":\"id\",\"x\":236.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_3\",\"type\":\"attribute\",\"label\":\"id\",\"x\":945.4547119140625,\"y\":-48.3636474609375,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"IMPOSTAZIONE\",\"type\":\"entity\",\"label\":\"IMPOSTAZIONE\",\"x\":696.36376953125,\"y\":-36.3636474609375,\"width\":160,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Attributo5\",\"attributeIds\":[\"id_3\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector5\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]},{\"id\":\"MODIFICA\",\"type\":\"relationship\",\"label\":\"MODIFICA\",\"x\":394.0909423828125,\"y\":-52.72727966308594,\"width\":140,\"height\":78},{\"id\":\"nickname\",\"type\":\"attribute\",\"label\":\"nickname\",\"x\":174.54541015625,\"y\":43.454559326171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"nome\",\"type\":\"attribute\",\"label\":\"nome\",\"x\":689.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_difficoltà\",\"type\":\"attribute\",\"label\":\"ordine_difficoltà\",\"x\":138.36370849609375,\"y\":405.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_tempo\",\"type\":\"attribute\",\"label\":\"ordine_tempo\",\"x\":166.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"OTTIENE\",\"type\":\"relationship\",\"label\":\"OTTIENE\",\"x\":410,\"y\":100,\"width\":130,\"height\":78},{\"id\":\"password\",\"type\":\"attribute\",\"label\":\"password\",\"x\":96.36358642578125,\"y\":131.63638305664062,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"posizione\",\"type\":\"attribute\",\"label\":\"posizione\",\"x\":143.63641357421875,\"y\":296.1817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"rank\",\"type\":\"attribute\",\"label\":\"rank\",\"x\":689.0909423828125,\"y\":180.72726440429688,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"task\",\"type\":\"attribute\",\"label\":\"task\",\"x\":829.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo\",\"type\":\"attribute\",\"label\":\"tempo\",\"x\":326.36370849609375,\"y\":238.9090576171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo_di_gioco\",\"type\":\"attribute\",\"label\":\"tempo_di_gioco\",\"x\":125.45452880859375,\"y\":106.18182373046875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"TROFEO\",\"type\":\"entity\",\"label\":\"TROFEO\",\"x\":699.0909423828125,\"y\":102.72726440429688,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-task\",\"attributeIds\":[\"task\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector2\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,20)\"}]},{\"id\":\"USER\",\"type\":\"entity\",\"label\":\"USER\",\"x\":182.72723388671875,\"y\":99.09091186523438,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Nickname\",\"attributeIds\":[\"id\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector1\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector3\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector6\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]}],\"edges\":[{\"id\":\"attributeLink1\",\"type\":\"attribute\",\"sourceId\":\"email\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO1\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink10\",\"type\":\"attribute\",\"sourceId\":\"ordine_difficoltà\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO10\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink11\",\"type\":\"attribute\",\"sourceId\":\"ordine_tempo\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO11\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink13\",\"type\":\"attribute\",\"sourceId\":\"id_2\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO13\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink14\",\"type\":\"attribute\",\"sourceId\":\"checkpoint_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO14\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink15\",\"type\":\"attribute\",\"sourceId\":\"id_3\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO15\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink16\",\"type\":\"attribute\",\"sourceId\":\"categoria\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO16\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink17\",\"type\":\"attribute\",\"sourceId\":\"difficoltà\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO17\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink18\",\"type\":\"attribute\",\"sourceId\":\"posizione\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO18\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink19\",\"type\":\"attribute\",\"sourceId\":\"tempo\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO19\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink2\",\"type\":\"attribute\",\"sourceId\":\"id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO2\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink20\",\"type\":\"attribute\",\"sourceId\":\"data\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO20\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink3\",\"type\":\"attribute\",\"sourceId\":\"password\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO3\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink4\",\"type\":\"attribute\",\"sourceId\":\"nickname\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO4\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink5\",\"type\":\"attribute\",\"sourceId\":\"avatar_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO5\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink6\",\"type\":\"attribute\",\"sourceId\":\"tempo_di_gioco\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO6\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink7\",\"type\":\"attribute\",\"sourceId\":\"nome\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO7\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink8\",\"type\":\"attribute\",\"sourceId\":\"rank\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO8\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink9\",\"type\":\"attribute\",\"sourceId\":\"task\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO9\",\"lineStyle\":\"solid\"},{\"id\":\"connector1\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO1\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector1\"},{\"id\":\"connector2\",\"type\":\"connector\",\"sourceId\":\"TROFEO\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO2\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector2\"},{\"id\":\"connector3\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO3\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector3\"},{\"id\":\"connector4\",\"type\":\"connector\",\"sourceId\":\"CLASSIFICA\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO4\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector4\"},{\"id\":\"connector5\",\"type\":\"connector\",\"sourceId\":\"IMPOSTAZIONE\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO5\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector5\"},{\"id\":\"connector6\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO6\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector6\"}]}"
+      },
+      "tables": [],
+      "foreignKeys": [],
+      "uniqueConstraints": [],
+      "edges": [],
+      "issues": []
+    },
+    "translation": {
+      "meta": {
+        "createdAt": "2026-12-14T13:54:57.599Z",
+        "updatedAt": "2026-12-14T14:13:21.834Z",
+        "sourceSignature": "{\"meta\":{\"name\":\"Project Lucid\",\"version\":3},\"nodes\":[{\"id\":\"avatar_id\",\"type\":\"attribute\",\"label\":\"avatar_id\",\"x\":239.0908203125,\"y\":42.54545593261719,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"categoria\",\"type\":\"attribute\",\"label\":\"categoria\",\"x\":942.7274169921875,\"y\":-23.818191528320312,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"checkpoint_id\",\"type\":\"attribute\",\"label\":\"checkpoint_id\",\"x\":109.09075927734375,\"y\":159.8181915283203,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"CLASSIFICA\",\"type\":\"entity\",\"label\":\"CLASSIFICA\",\"x\":176.36370849609375,\"y\":387.27276611328125,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-id_2\",\"attributeIds\":[\"id_2\"]}],\"externalIdentifiers\":[],\"relationshipParticipations\":[{\"id\":\"participation-connector4\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(1,1)\"}]},{\"id\":\"data\",\"type\":\"attribute\",\"label\":\"data\",\"x\":328.18182373046875,\"y\":288.36358642578125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"difficoltà\",\"type\":\"attribute\",\"label\":\"difficoltà\",\"x\":147.45458984375,\"y\":259.54541015625,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"email\",\"type\":\"attribute\",\"label\":\"email\",\"x\":123.818115234375,\"y\":79.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ENTRA\",\"type\":\"relationship\",\"label\":\"ENTRA\",\"x\":185.45458984375,\"y\":234.54541015625,\"width\":130,\"height\":78},{\"id\":\"id\",\"type\":\"attribute\",\"label\":\"id\",\"x\":145.45452880859375,\"y\":49.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_2\",\"type\":\"attribute\",\"label\":\"id\",\"x\":236.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_3\",\"type\":\"attribute\",\"label\":\"id\",\"x\":945.4547119140625,\"y\":-48.3636474609375,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"IMPOSTAZIONE\",\"type\":\"entity\",\"label\":\"IMPOSTAZIONE\",\"x\":696.36376953125,\"y\":-36.3636474609375,\"width\":160,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Attributo5\",\"attributeIds\":[\"id_3\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector5\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]},{\"id\":\"MODIFICA\",\"type\":\"relationship\",\"label\":\"MODIFICA\",\"x\":394.0909423828125,\"y\":-52.72727966308594,\"width\":140,\"height\":78},{\"id\":\"nickname\",\"type\":\"attribute\",\"label\":\"nickname\",\"x\":174.54541015625,\"y\":43.454559326171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"nome\",\"type\":\"attribute\",\"label\":\"nome\",\"x\":689.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_difficoltà\",\"type\":\"attribute\",\"label\":\"ordine_difficoltà\",\"x\":138.36370849609375,\"y\":405.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_tempo\",\"type\":\"attribute\",\"label\":\"ordine_tempo\",\"x\":166.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"OTTIENE\",\"type\":\"relationship\",\"label\":\"OTTIENE\",\"x\":410,\"y\":100,\"width\":130,\"height\":78},{\"id\":\"password\",\"type\":\"attribute\",\"label\":\"password\",\"x\":96.36358642578125,\"y\":131.63638305664062,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"posizione\",\"type\":\"attribute\",\"label\":\"posizione\",\"x\":143.63641357421875,\"y\":296.1817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"rank\",\"type\":\"attribute\",\"label\":\"rank\",\"x\":689.0909423828125,\"y\":180.72726440429688,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"task\",\"type\":\"attribute\",\"label\":\"task\",\"x\":829.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo\",\"type\":\"attribute\",\"label\":\"tempo\",\"x\":326.36370849609375,\"y\":238.9090576171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo_di_gioco\",\"type\":\"attribute\",\"label\":\"tempo_di_gioco\",\"x\":125.45452880859375,\"y\":106.18182373046875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"TROFEO\",\"type\":\"entity\",\"label\":\"TROFEO\",\"x\":699.0909423828125,\"y\":102.72726440429688,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-task\",\"attributeIds\":[\"task\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector2\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,20)\"}]},{\"id\":\"USER\",\"type\":\"entity\",\"label\":\"USER\",\"x\":182.72723388671875,\"y\":99.09091186523438,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Nickname\",\"attributeIds\":[\"id\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector1\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector3\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector6\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]}],\"edges\":[{\"id\":\"attributeLink1\",\"type\":\"attribute\",\"sourceId\":\"email\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO1\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink10\",\"type\":\"attribute\",\"sourceId\":\"ordine_difficoltà\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO10\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink11\",\"type\":\"attribute\",\"sourceId\":\"ordine_tempo\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO11\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink13\",\"type\":\"attribute\",\"sourceId\":\"id_2\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO13\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink14\",\"type\":\"attribute\",\"sourceId\":\"checkpoint_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO14\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink15\",\"type\":\"attribute\",\"sourceId\":\"id_3\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO15\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink16\",\"type\":\"attribute\",\"sourceId\":\"categoria\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO16\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink17\",\"type\":\"attribute\",\"sourceId\":\"difficoltà\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO17\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink18\",\"type\":\"attribute\",\"sourceId\":\"posizione\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO18\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink19\",\"type\":\"attribute\",\"sourceId\":\"tempo\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO19\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink2\",\"type\":\"attribute\",\"sourceId\":\"id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO2\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink20\",\"type\":\"attribute\",\"sourceId\":\"data\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO20\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink3\",\"type\":\"attribute\",\"sourceId\":\"password\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO3\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink4\",\"type\":\"attribute\",\"sourceId\":\"nickname\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO4\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink5\",\"type\":\"attribute\",\"sourceId\":\"avatar_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO5\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink6\",\"type\":\"attribute\",\"sourceId\":\"tempo_di_gioco\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO6\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink7\",\"type\":\"attribute\",\"sourceId\":\"nome\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO7\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink8\",\"type\":\"attribute\",\"sourceId\":\"rank\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO8\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink9\",\"type\":\"attribute\",\"sourceId\":\"task\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO9\",\"lineStyle\":\"solid\"},{\"id\":\"connector1\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO1\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector1\"},{\"id\":\"connector2\",\"type\":\"connector\",\"sourceId\":\"TROFEO\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO2\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector2\"},{\"id\":\"connector3\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO3\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector3\"},{\"id\":\"connector4\",\"type\":\"connector\",\"sourceId\":\"CLASSIFICA\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO4\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector4\"},{\"id\":\"connector5\",\"type\":\"connector\",\"sourceId\":\"IMPOSTAZIONE\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO5\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector5\"},{\"id\":\"connector6\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO6\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector6\"}]}"
+      },
+      "decisions": [],
+      "mappings": [],
+      "conflicts": []
+    },
+    "transformation": {
+      "meta": {
+        "updatedAt": "2026-12-14T14:13:21.834Z",
+        "sourceSignature": "{\"meta\":{\"name\":\"Project Lucid\",\"version\":3},\"nodes\":[{\"id\":\"avatar_id\",\"type\":\"attribute\",\"label\":\"avatar_id\",\"x\":239.0908203125,\"y\":42.54545593261719,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"categoria\",\"type\":\"attribute\",\"label\":\"categoria\",\"x\":942.7274169921875,\"y\":-23.818191528320312,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"checkpoint_id\",\"type\":\"attribute\",\"label\":\"checkpoint_id\",\"x\":109.09075927734375,\"y\":159.8181915283203,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"CLASSIFICA\",\"type\":\"entity\",\"label\":\"CLASSIFICA\",\"x\":176.36370849609375,\"y\":387.27276611328125,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-id_2\",\"attributeIds\":[\"id_2\"]}],\"externalIdentifiers\":[],\"relationshipParticipations\":[{\"id\":\"participation-connector4\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(1,1)\"}]},{\"id\":\"data\",\"type\":\"attribute\",\"label\":\"data\",\"x\":328.18182373046875,\"y\":288.36358642578125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"difficoltà\",\"type\":\"attribute\",\"label\":\"difficoltà\",\"x\":147.45458984375,\"y\":259.54541015625,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"email\",\"type\":\"attribute\",\"label\":\"email\",\"x\":123.818115234375,\"y\":79.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ENTRA\",\"type\":\"relationship\",\"label\":\"ENTRA\",\"x\":185.45458984375,\"y\":234.54541015625,\"width\":130,\"height\":78},{\"id\":\"id\",\"type\":\"attribute\",\"label\":\"id\",\"x\":145.45452880859375,\"y\":49.81817626953125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_2\",\"type\":\"attribute\",\"label\":\"id\",\"x\":236.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"id_3\",\"type\":\"attribute\",\"label\":\"id\",\"x\":945.4547119140625,\"y\":-48.3636474609375,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"IMPOSTAZIONE\",\"type\":\"entity\",\"label\":\"IMPOSTAZIONE\",\"x\":696.36376953125,\"y\":-36.3636474609375,\"width\":160,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Attributo5\",\"attributeIds\":[\"id_3\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector5\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]},{\"id\":\"MODIFICA\",\"type\":\"relationship\",\"label\":\"MODIFICA\",\"x\":394.0909423828125,\"y\":-52.72727966308594,\"width\":140,\"height\":78},{\"id\":\"nickname\",\"type\":\"attribute\",\"label\":\"nickname\",\"x\":174.54541015625,\"y\":43.454559326171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"nome\",\"type\":\"attribute\",\"label\":\"nome\",\"x\":689.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_difficoltà\",\"type\":\"attribute\",\"label\":\"ordine_difficoltà\",\"x\":138.36370849609375,\"y\":405.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"ordine_tempo\",\"type\":\"attribute\",\"label\":\"ordine_tempo\",\"x\":166.36370849609375,\"y\":465.27276611328125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"OTTIENE\",\"type\":\"relationship\",\"label\":\"OTTIENE\",\"x\":410,\"y\":100,\"width\":130,\"height\":78},{\"id\":\"password\",\"type\":\"attribute\",\"label\":\"password\",\"x\":96.36358642578125,\"y\":131.63638305664062,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"posizione\",\"type\":\"attribute\",\"label\":\"posizione\",\"x\":143.63641357421875,\"y\":296.1817626953125,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"rank\",\"type\":\"attribute\",\"label\":\"rank\",\"x\":689.0909423828125,\"y\":180.72726440429688,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"task\",\"type\":\"attribute\",\"label\":\"task\",\"x\":829.0909423828125,\"y\":60.727264404296875,\"width\":150,\"height\":28,\"isIdentifier\":true,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo\",\"type\":\"attribute\",\"label\":\"tempo\",\"x\":326.36370849609375,\"y\":238.9090576171875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"tempo_di_gioco\",\"type\":\"attribute\",\"label\":\"tempo_di_gioco\",\"x\":125.45452880859375,\"y\":106.18182373046875,\"width\":150,\"height\":28,\"isIdentifier\":false,\"isCompositeInternal\":false,\"isMultivalued\":false},{\"id\":\"TROFEO\",\"type\":\"entity\",\"label\":\"TROFEO\",\"x\":699.0909423828125,\"y\":102.72726440429688,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-task\",\"attributeIds\":[\"task\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector2\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,20)\"}]},{\"id\":\"USER\",\"type\":\"entity\",\"label\":\"USER\",\"x\":182.72723388671875,\"y\":99.09091186523438,\"width\":140,\"height\":64,\"isWeak\":false,\"internalIdentifiers\":[{\"id\":\"internalIdentifier-simple-Nickname\",\"attributeIds\":[\"id\"]}],\"relationshipParticipations\":[{\"id\":\"participation-connector1\",\"relationshipId\":\"OTTIENE\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector3\",\"relationshipId\":\"ENTRA\",\"cardinality\":\"(0,N)\"},{\"id\":\"participation-connector6\",\"relationshipId\":\"MODIFICA\",\"cardinality\":\"(0,N)\"}]}],\"edges\":[{\"id\":\"attributeLink1\",\"type\":\"attribute\",\"sourceId\":\"email\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO1\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink10\",\"type\":\"attribute\",\"sourceId\":\"ordine_difficoltà\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO10\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink11\",\"type\":\"attribute\",\"sourceId\":\"ordine_tempo\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO11\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink13\",\"type\":\"attribute\",\"sourceId\":\"id_2\",\"targetId\":\"CLASSIFICA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO13\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink14\",\"type\":\"attribute\",\"sourceId\":\"checkpoint_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO14\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink15\",\"type\":\"attribute\",\"sourceId\":\"id_3\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO15\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink16\",\"type\":\"attribute\",\"sourceId\":\"categoria\",\"targetId\":\"IMPOSTAZIONE\",\"label\":\"COLLEGAMENTO_ATTRIBUTO16\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink17\",\"type\":\"attribute\",\"sourceId\":\"difficoltà\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO17\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink18\",\"type\":\"attribute\",\"sourceId\":\"posizione\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO18\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink19\",\"type\":\"attribute\",\"sourceId\":\"tempo\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO19\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink2\",\"type\":\"attribute\",\"sourceId\":\"id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO2\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink20\",\"type\":\"attribute\",\"sourceId\":\"data\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO_ATTRIBUTO20\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink3\",\"type\":\"attribute\",\"sourceId\":\"password\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO3\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink4\",\"type\":\"attribute\",\"sourceId\":\"nickname\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO4\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink5\",\"type\":\"attribute\",\"sourceId\":\"avatar_id\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO5\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink6\",\"type\":\"attribute\",\"sourceId\":\"tempo_di_gioco\",\"targetId\":\"USER\",\"label\":\"COLLEGAMENTO_ATTRIBUTO6\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink7\",\"type\":\"attribute\",\"sourceId\":\"nome\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO7\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink8\",\"type\":\"attribute\",\"sourceId\":\"rank\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO8\",\"lineStyle\":\"solid\"},{\"id\":\"attributeLink9\",\"type\":\"attribute\",\"sourceId\":\"task\",\"targetId\":\"TROFEO\",\"label\":\"COLLEGAMENTO_ATTRIBUTO9\",\"lineStyle\":\"solid\"},{\"id\":\"connector1\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO1\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector1\"},{\"id\":\"connector2\",\"type\":\"connector\",\"sourceId\":\"TROFEO\",\"targetId\":\"OTTIENE\",\"label\":\"COLLEGAMENTO2\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector2\"},{\"id\":\"connector3\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO3\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector3\"},{\"id\":\"connector4\",\"type\":\"connector\",\"sourceId\":\"CLASSIFICA\",\"targetId\":\"ENTRA\",\"label\":\"COLLEGAMENTO4\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector4\"},{\"id\":\"connector5\",\"type\":\"connector\",\"sourceId\":\"IMPOSTAZIONE\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO5\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector5\"},{\"id\":\"connector6\",\"type\":\"connector\",\"sourceId\":\"USER\",\"targetId\":\"MODIFICA\",\"label\":\"COLLEGAMENTO6\",\"lineStyle\":\"solid\",\"participationId\":\"participation-connector6\"}]}"
+      },
+      "nodes": [
+        {
+          "id": "USER",
+          "kind": "er-node",
+          "renderType": "entity",
+          "label": "USER",
+          "x": 182.72723388671875,
+          "y": 99.09091186523438,
+          "width": 140,
+          "height": 64,
+          "status": "unresolved",
+          "sourceNodeId": "USER",
+          "sourceNodeType": "entity",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "email",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "email",
+          "x": 123.818115234375,
+          "y": 79.81817626953125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "email",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "id",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "id",
+          "x": 145.45452880859375,
+          "y": 49.81817626953125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "id",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "password",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "password",
+          "x": 96.36358642578125,
+          "y": 131.63638305664062,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "password",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "TROFEO",
+          "kind": "er-node",
+          "renderType": "entity",
+          "label": "TROFEO",
+          "x": 699.0909423828125,
+          "y": 102.72726440429688,
+          "width": 140,
+          "height": 64,
+          "status": "unresolved",
+          "sourceNodeId": "TROFEO",
+          "sourceNodeType": "entity",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "OTTIENE",
+          "kind": "er-node",
+          "renderType": "relationship",
+          "label": "OTTIENE",
+          "x": 410,
+          "y": 100,
+          "width": 130,
+          "height": 78,
+          "status": "unresolved",
+          "sourceNodeId": "OTTIENE",
+          "sourceNodeType": "relationship",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:OTTIENE"
+          ]
+        },
+        {
+          "id": "nickname",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "nickname",
+          "x": 174.54541015625,
+          "y": 43.454559326171875,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "nickname",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "avatar_id",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "avatar_id",
+          "x": 239.0908203125,
+          "y": 42.54545593261719,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "avatar_id",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "tempo_di_gioco",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "tempo_di_gioco",
+          "x": 125.45452880859375,
+          "y": 106.18182373046875,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "tempo_di_gioco",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "nome",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "nome",
+          "x": 689.0909423828125,
+          "y": 60.727264404296875,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "nome",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "rank",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "rank",
+          "x": 689.0909423828125,
+          "y": 180.72726440429688,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "rank",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "task",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "task",
+          "x": 829.0909423828125,
+          "y": 60.727264404296875,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "task",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "ENTRA",
+          "kind": "er-node",
+          "renderType": "relationship",
+          "label": "ENTRA",
+          "x": 185.45458984375,
+          "y": 234.54541015625,
+          "width": 130,
+          "height": 78,
+          "status": "unresolved",
+          "sourceNodeId": "ENTRA",
+          "sourceNodeType": "relationship",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "CLASSIFICA",
+          "kind": "er-node",
+          "renderType": "entity",
+          "label": "CLASSIFICA",
+          "x": 176.36370849609375,
+          "y": 387.27276611328125,
+          "width": 140,
+          "height": 64,
+          "status": "unresolved",
+          "sourceNodeId": "CLASSIFICA",
+          "sourceNodeType": "entity",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "ordine_difficoltà",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "ordine_difficoltà",
+          "x": 138.36370849609375,
+          "y": 405.27276611328125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "ordine_difficoltà",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "ordine_tempo",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "ordine_tempo",
+          "x": 166.36370849609375,
+          "y": 465.27276611328125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "ordine_tempo",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "id_2",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "id",
+          "x": 236.36370849609375,
+          "y": 465.27276611328125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "id_2",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "checkpoint_id",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "checkpoint_id",
+          "x": 109.09075927734375,
+          "y": 159.8181915283203,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "checkpoint_id",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "MODIFICA",
+          "kind": "er-node",
+          "renderType": "relationship",
+          "label": "MODIFICA",
+          "x": 394.0909423828125,
+          "y": -52.72727966308594,
+          "width": 140,
+          "height": 78,
+          "status": "unresolved",
+          "sourceNodeId": "MODIFICA",
+          "sourceNodeType": "relationship",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:MODIFICA"
+          ]
+        },
+        {
+          "id": "IMPOSTAZIONE",
+          "kind": "er-node",
+          "renderType": "entity",
+          "label": "IMPOSTAZIONE",
+          "x": 696.36376953125,
+          "y": -36.3636474609375,
+          "width": 160,
+          "height": 64,
+          "status": "unresolved",
+          "sourceNodeId": "IMPOSTAZIONE",
+          "sourceNodeType": "entity",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:IMPOSTAZIONE"
+          ]
+        },
+        {
+          "id": "id_3",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "id",
+          "x": 945.4547119140625,
+          "y": -48.3636474609375,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "id_3",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:IMPOSTAZIONE"
+          ]
+        },
+        {
+          "id": "categoria",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "categoria",
+          "x": 942.7274169921875,
+          "y": -23.818191528320312,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "categoria",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:IMPOSTAZIONE"
+          ]
+        },
+        {
+          "id": "difficoltà",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "difficoltà",
+          "x": 147.45458984375,
+          "y": 259.54541015625,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "difficoltà",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "posizione",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "posizione",
+          "x": 143.63641357421875,
+          "y": 296.1817626953125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "posizione",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "tempo",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "tempo",
+          "x": 326.36370849609375,
+          "y": 238.9090576171875,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "tempo",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "data",
+          "kind": "er-node",
+          "renderType": "attribute",
+          "label": "data",
+          "x": 328.18182373046875,
+          "y": 288.36358642578125,
+          "width": 150,
+          "height": 28,
+          "status": "unresolved",
+          "sourceNodeId": "data",
+          "sourceNodeType": "attribute",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "attributeLink1",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "email",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO1",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink1",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "attributeLink2",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO2",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink2",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "attributeLink3",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "password",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO3",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink3",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "connector1",
+          "kind": "er-edge",
+          "renderType": "connector",
+          "sourceId": "USER",
+          "targetId": "OTTIENE",
+          "label": "COLLEGAMENTO1",
+          "status": "unresolved",
+          "sourceEdgeId": "connector1",
+          "sourceEdgeType": "connector",
+          "lineStyle": "solid",
+          "cardinalityLabel": "(0,N)",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:OTTIENE"
+          ]
+        },
+        {
+          "id": "connector2",
+          "kind": "er-edge",
+          "renderType": "connector",
+          "sourceId": "TROFEO",
+          "targetId": "OTTIENE",
+          "label": "COLLEGAMENTO2",
+          "status": "unresolved",
+          "sourceEdgeId": "connector2",
+          "sourceEdgeType": "connector",
+          "lineStyle": "solid",
+          "cardinalityLabel": "(0,20)",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:OTTIENE"
+          ]
+        },
+        {
+          "id": "attributeLink4",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "nickname",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO4",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink4",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "attributeLink5",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "avatar_id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO5",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink5",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "attributeLink6",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "tempo_di_gioco",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO6",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink6",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "attributeLink7",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "nome",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO7",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink7",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "attributeLink8",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "rank",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO8",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink8",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "attributeLink9",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "task",
+          "targetId": "TROFEO",
+          "label": "COLLEGAMENTO_ATTRIBUTO9",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink9",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:TROFEO"
+          ]
+        },
+        {
+          "id": "connector3",
+          "kind": "er-edge",
+          "renderType": "connector",
+          "sourceId": "USER",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO3",
+          "status": "unresolved",
+          "sourceEdgeId": "connector3",
+          "sourceEdgeType": "connector",
+          "lineStyle": "solid",
+          "cardinalityLabel": "(0,N)",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "connector4",
+          "kind": "er-edge",
+          "renderType": "connector",
+          "sourceId": "CLASSIFICA",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO4",
+          "status": "unresolved",
+          "sourceEdgeId": "connector4",
+          "sourceEdgeType": "connector",
+          "lineStyle": "solid",
+          "cardinalityLabel": "(1,1)",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "attributeLink10",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "ordine_difficoltà",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO10",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink10",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "attributeLink11",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "ordine_tempo",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO11",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink11",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "attributeLink13",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "id_2",
+          "targetId": "CLASSIFICA",
+          "label": "COLLEGAMENTO_ATTRIBUTO13",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink13",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:CLASSIFICA"
+          ]
+        },
+        {
+          "id": "attributeLink14",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "checkpoint_id",
+          "targetId": "USER",
+          "label": "COLLEGAMENTO_ATTRIBUTO14",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink14",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:USER"
+          ]
+        },
+        {
+          "id": "connector5",
+          "kind": "er-edge",
+          "renderType": "connector",
+          "sourceId": "IMPOSTAZIONE",
+          "targetId": "MODIFICA",
+          "label": "COLLEGAMENTO5",
+          "status": "unresolved",
+          "sourceEdgeId": "connector5",
+          "sourceEdgeType": "connector",
+          "lineStyle": "solid",
+          "cardinalityLabel": "(0,N)",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:MODIFICA"
+          ]
+        },
+        {
+          "id": "connector6",
+          "kind": "er-edge",
+          "renderType": "connector",
+          "sourceId": "USER",
+          "targetId": "MODIFICA",
+          "label": "COLLEGAMENTO6",
+          "status": "unresolved",
+          "sourceEdgeId": "connector6",
+          "sourceEdgeType": "connector",
+          "lineStyle": "solid",
+          "cardinalityLabel": "(0,N)",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:MODIFICA"
+          ]
+        },
+        {
+          "id": "attributeLink15",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "id_3",
+          "targetId": "IMPOSTAZIONE",
+          "label": "COLLEGAMENTO_ATTRIBUTO15",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink15",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:IMPOSTAZIONE"
+          ]
+        },
+        {
+          "id": "attributeLink16",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "categoria",
+          "targetId": "IMPOSTAZIONE",
+          "label": "COLLEGAMENTO_ATTRIBUTO16",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink16",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "entity:IMPOSTAZIONE"
+          ]
+        },
+        {
+          "id": "attributeLink17",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "difficoltà",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO17",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink17",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "attributeLink18",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "posizione",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO18",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink18",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "attributeLink19",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "tempo",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO19",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink19",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        },
+        {
+          "id": "attributeLink20",
+          "kind": "er-edge",
+          "renderType": "attribute",
+          "sourceId": "data",
+          "targetId": "ENTRA",
+          "label": "COLLEGAMENTO_ATTRIBUTO20",
+          "status": "unresolved",
+          "sourceEdgeId": "attributeLink20",
+          "sourceEdgeType": "attribute",
+          "lineStyle": "solid",
+          "cardinalityLabel": "",
+          "generatedByDecisionIds": [],
+          "relatedTargetKeys": [
+            "relationship:ENTRA"
+          ]
+        }
+      ]
+    }
+  },
+  "logicalGenerated": false,
+  "logicalStage": "translation",
+  "view": {
+    "current": "er",
+    "logicalStage": "translation",
+    "erViewport": {
+      "x": 180,
+      "y": 110,
+      "zoom": 1
+    },
+    "translationViewport": {
+      "x": 180,
+      "y": 110,
+      "zoom": 1
+    },
+    "logicalViewport": {
+      "x": 180,
+      "y": 110,
+      "zoom": 1
+    }
+  },
+  "workspace": {
+    "tool": "select",
+    "mode": "edit",
+    "selection": {
+      "nodeIds": [],
+      "edgeIds": []
+    },
+    "translationSelection": {
+      "nodeIds": [],
+      "edgeIds": []
+    },
+    "logicalSelection": {
+      "nodeId": null,
+      "columnId": null,
+      "edgeId": null
+    },
+    "codeDraft": "/* Entities */\nentity CHECKPOINT {\n    capitolo,\n    descrizione,\n    identifier(id),\n    obbligatorio,\n    sequenza\n}\nentity CLASSIFICA {\n    identifier(id),\n    ordine_difficolta,\n    ordine_tempo\n}\nentity COLLEZIONABILE {\n    capitolo,\n    descrizione,\n    identifier(id),\n    nome,\n    tipo\n}\nentity IMPOSTAZIONE {\n    categoria,\n    identifier(id)\n}\nentity PARTITA {\n    capitolo,\n    difficolta,\n    durata,\n    durata_client,\n    finale,\n    fine,\n    identifier(id),\n    inizio,\n    morti,\n    mostri,\n    stato\n}\nentity SALVATAGGIO {\n    aggiornato_il,\n    capitolo_id,\n    checkpoint_id,\n    creato_il,\n    dati,\n    identifier(id),\n    salvato_il_ms,\n    slot,\n    tempo_di_gioco,\n    versione\n}\nentity TROFEO {\n    descrizione,\n    nascosto,\n    nome,\n    punti,\n    rank,\n    sbloccabile_dal_client,\n    identifier(task)\n}\nentity USER {\n    avatar_id,\n    checkpoint_id,\n    data_registrazione,\n    email,\n    identifier(id),\n    nickname,\n    password,\n    tempo_di_gioco,\n    ultimo_cambio_nickname\n}\n\n/* Relationships */\nrelationship ATTRAVERSA (\n    CHECKPOINT: zero..many,\n    PARTITA: zero..many\n) {\n    tempo_trascorso\n}\nrelationship ENTRA (\n    CLASSIFICA: one..one,\n    USER: zero..many\n) {\n    data,\n    difficolta,\n    posizione,\n    tempo\n}\nrelationship GIOCA (\n    PARTITA: one..one,\n    USER: zero..many\n)\nrelationship MODIFICA (\n    IMPOSTAZIONE: zero..many,\n    USER: zero..many\n) {\n    valore\n}\nrelationship OTTIENE (\n    TROFEO: zero..20,\n    USER: zero..many\n) {\n    data\n}\nrelationship RACCOGLIE (\n    COLLEZIONABILE: zero..many,\n    USER: zero..many\n) {\n    data\n}\nrelationship SALVA (\n    SALVATAGGIO: one..one,\n    USER: zero..many\n)",
+    "codeDirty": false,
+    "technicalPanelOpen": false,
+    "technicalPanelTab": "review",
+    "codePanelOpen": false,
+    "codePanelWidth": 330,
+    "notesPanelOpen": false,
+    "notesPanelWidth": 320,
+    "toolbarCollapsed": false,
+    "focusMode": false,
+    "toolbarWidth": 208,
+    "showDiagnostics": true
+  }
+}

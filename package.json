@@ -1,0 +1,33 @@
+{
+  "name": "project-lucid-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "gen": "node scripts/build-er.mjs",
+    "predev": "node scripts/build-er.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-er.mjs",
+    "build": "next build",
+    "lint": "eslint .",
+    "serve": "node scripts/serve-out.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "framer-motion": "^15.0.3",
+    "next": "^16.5.2",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
