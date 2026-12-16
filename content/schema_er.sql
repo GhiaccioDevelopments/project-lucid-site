@@ -309,6 +309,8 @@ select a.id, a.name, a.rarity, a.description, a.points, a.is_hidden, a.client_un
 insert into public.ottiene (utente_id, trofeo_task, data)
 select pa.user_id, pa.achievement_id, pa.unlocked_at from public.player_achievements pa;
 
+-- STORICO (migrazione 20261214): copia dati dalle vecchie tabelle, quando partita aveva ancora utente_id;
+-- la colonna e' stata poi sostituita dalla tabella ponte gioca (migrazione 20261215120000).
 insert into public.partita (id, utente_id, difficolta, stato, inizio, fine, durata, durata_client, capitolo, finale, morti)
 select g.id, g.user_id, g.difficulty, g.status, g.started_at, g.ended_at, g.duration_seconds,
        g.client_reported_seconds, g.chapter_reached, g.ending_unlocked, g.deaths
