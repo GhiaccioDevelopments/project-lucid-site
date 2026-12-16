@@ -342,7 +342,7 @@
     "constraint partita_finale_solo_se_completata check (finale is null or stato = 'completed')",
     "constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio)"
    ],
-   "comment": "Entita' PARTITA (aggiunta al modello). Aperta da start_game_session, chiusa una sola volta da end_game_session.",
+   "comment": "Entita' PARTITA (aggiunta al modello). Il giocatore e' nella relazione GIOCA (tabella gioca). Aperta da start_game_session, chiusa una sola volta da end_game_session.",
    "hasRls": true
   },
   {
@@ -780,6 +780,6 @@
    "comment": "Salva in blocco le impostazioni dell'utente (relazione MODIFICA): chiavi del catalogo impostazione, valori scalari max 64 caratteri. Restituisce quante righe ha scritto."
   }
  ],
- "policies": 14,
- "securityDefiner": 14
+ "policies": 15,
+ "securityDefiner": 15
 }

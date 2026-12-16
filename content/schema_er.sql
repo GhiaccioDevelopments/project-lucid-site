@@ -183,7 +183,8 @@ create table public.partita (
   constraint partita_finale_solo_se_completata check (finale is null or stato = 'completed'),
   constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio)
 );
-comment on table  public.partita is 'Entita'' PARTITA (aggiunta al modello). Aperta da start_game_session, chiusa una sola volta da end_game_session.';
+create index partita_inizio_idx on public.partita (inizio desc);
+comment on table  public.partita is 'Entita'' PARTITA (aggiunta al modello). Il giocatore e'' nella relazione GIOCA (tabella gioca). Aperta da start_game_session, chiusa una sola volta da end_game_session.';
 comment on column public.partita.durata        is 'Durata calcolata dal SERVER: fine - inizio.';
 comment on column public.partita.durata_client is 'Durata dichiarata dal client, conservata per il controllo di coerenza.';
 
@@ -396,18 +397,23 @@ create view public.statistiche
   with (security_invoker = true)
 as
 select u.id as utente_id,
-       (select count(*) from public.partita p where p.utente_id = u.id)::int                         as partite_giocate,
-       (select count(*) from public.partita p where p.utente_id = u.id and p.stato = 'completed')::int as partite_completate,
-       (select coalesce(sum(p.morti), 0) from public.partita p where p.utente_id = u.id)::int         as morti_totali,
-       (select coalesce(sum(p.mostri), 0) from public.partita p where p.utente_id = u.id)::int        as mostri_incontrati,
+       (select count(*) from public.gioca g join public.partita p on p.id = g.partita_id
+         where g.utente_id = u.id)::int                                                              as partite_giocate,
+       (select count(*) from public.gioca g join public.partita p on p.id = g.partita_id
+         where g.utente_id = u.id and p.stato = 'completed')::int                                    as partite_completate,
+       (select coalesce(sum(p.morti), 0) from public.gioca g join public.partita p on p.id = g.partita_id
+         where g.utente_id = u.id)::int                                                              as morti_totali,
+       (select coalesce(sum(p.mostri), 0) from public.gioca g join public.partita p on p.id = g.partita_id
+         where g.utente_id = u.id)::int                                                              as mostri_incontrati,
        (select count(*) from public.raccoglie r join public.collezionabile c on c.id = r.collezionabile_id
          where r.utente_id = u.id and c.tipo in ('document', 'recording', 'photo'))::int              as documenti_trovati,
        (select count(*) from public.raccoglie r join public.collezionabile c on c.id = r.collezionabile_id
          where r.utente_id = u.id and c.tipo = 'secret')::int                                         as segreti_trovati,
        u.tempo_di_gioco,
-       (select min(p.durata) from public.partita p where p.utente_id = u.id and p.stato = 'completed') as miglior_tempo
+       (select min(p.durata) from public.gioca g join public.partita p on p.id = g.partita_id
+         where g.utente_id = u.id and p.stato = 'completed')                                         as miglior_tempo
   from public.utente u;
-comment on view public.statistiche is 'Statistiche del giocatore calcolate da partita, raccoglie e utente (security_invoker: ognuno vede solo le proprie).';
+comment on view public.statistiche is 'Statistiche del giocatore calcolate da gioca/partita, raccoglie e utente (security_invoker: ognuno vede solo le proprie).';
 
 -- ---------------------------------------------------------------------
 -- 8. RLS e GRANT
@@ -433,14 +439,21 @@ create policy utente_update_own on public.utente
   using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
 
 create policy ottiene_select_own   on public.ottiene   for select to authenticated using ((select auth.uid()) = utente_id);
-create policy partita_select_own   on public.partita   for select to authenticated using ((select auth.uid()) = utente_id);
+create policy gioca_select_own on public.gioca
+  for select to authenticated using ((select auth.uid()) = utente_id);
+create policy partita_select_own on public.partita
+  for select to authenticated
+  using (exists (select 1 from public.gioca g
+                  where g.partita_id = partita.id and g.utente_id = (select auth.uid())));
+
 create policy classifica_select_own on public.classifica for select to authenticated using ((select auth.uid()) = utente_id);
 create policy modifica_select_own  on public.modifica  for select to authenticated using ((select auth.uid()) = utente_id);
 create policy raccoglie_select_own on public.raccoglie for select to authenticated using ((select auth.uid()) = utente_id);
 create policy attraversa_select_own on public.attraversa
   for select to authenticated
-  using (exists (select 1 from public.partita p
-                  where p.id = attraversa.partita_id and p.utente_id = (select auth.uid())));
+  using (exists (select 1 from public.gioca g
+                  where g.partita_id = attraversa.partita_id and g.utente_id = (select auth.uid())));
+
 create policy salvataggio_select_own on public.salvataggio for select to authenticated using ((select auth.uid()) = utente_id);
 create policy salvataggio_delete_own on public.salvataggio for delete to authenticated using ((select auth.uid()) = utente_id);
 
@@ -462,6 +475,30 @@ grant select on public.utente, public.ottiene, public.partita, public.attraversa
 grant delete on public.salvataggio to authenticated;
 -- Dell'utente si aggiorna SOLO l'avatar (il nickname passa da change_username).
 grant update (avatar_id) on public.utente to authenticated;
+
+revoke all on public.gioca from public, anon, authenticated;
+grant select on public.gioca to authenticated;
+
+-- Una partita senza piu' giocatori non ha senso (e conserverebbe dati di un utente cancellato): prima la
+-- cancellazione dell'utente eliminava le sue partite a cascata, ora lo fa questo trigger quando sparisce
+-- l'ultima riga di gioca di quella partita (la cancellazione di una partita elimina gioca a cascata: qui trova 0 righe).
+create function private.elimina_partita_orfana()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.partita p
+   where p.id = old.partita_id
+     and not exists (select 1 from public.gioca g where g.partita_id = p.id);
+  return null;
+end;
+$$;
+revoke all on function private.elimina_partita_orfana() from public, anon, authenticated;
+create trigger gioca_elimina_partita_orfana
+  after delete on public.gioca
+  for each row execute function private.elimina_partita_orfana();
 
 -- ---------------------------------------------------------------------
 -- 9. Funzioni RPC (firme e chiavi di risposta invariate; save_settings e' nuova)
@@ -564,8 +601,14 @@ begin
   if p_difficulty is null or not exists (select 1 from private.regole_difficolta(p_difficulty)) then
     raise exception 'invalid difficulty' using errcode = '22023';
   end if;
+  -- Serializza le aperture di partita dello stesso utente: con la ponte GIOCA l'indice unico parziale
+  -- "una sola partita aperta" non e' piu' esprimibile, quindi la regola e' garantita da questo lock.
+  -- Lock advisory di transazione (non sulla riga di utente): end_game_session e record_checkpoint bloccano
+  -- prima la partita e poi aggiornano utente, un lock sulla riga di utente qui creerebbe un deadlock.
+  perform pg_advisory_xact_lock(hashtextextended('lucid.start_game_session:' || v_uid::text, 0));
+
   if (select count(*) from public.partita pa
-       where pa.utente_id = v_uid and pa.inizio > now() - interval '1 hour') >= 20 then
+       where exists (select 1 from public.gioca g where g.partita_id = pa.id and g.utente_id = v_uid) and pa.inizio > now() - interval '1 hour') >= 20 then
     raise exception 'too many sessions' using errcode = 'LU006';
   end if;
 
@@ -574,11 +617,15 @@ begin
      set stato = 'abandoned',
          fine = now(),
          durata = floor(extract(epoch from now() - pa.inizio))::int
-   where pa.utente_id = v_uid and pa.stato = 'open';
+   where exists (select 1 from public.gioca g where g.partita_id = pa.id and g.utente_id = v_uid) and pa.stato = 'open';
 
-  insert into public.partita (utente_id, difficolta)
-  values (v_uid, p_difficulty)
+  insert into public.partita (difficolta)
+  values (p_difficulty)
   returning id into v_id;
+
+  -- Relazione GIOCA: il gioco e' single player, quindi una sola riga (la partita e il suo giocatore).
+  insert into public.gioca (utente_id, partita_id)
+  values (v_uid, v_id);
 
   return v_id;
 end;
@@ -607,10 +654,10 @@ begin
     raise exception 'unknown checkpoint' using errcode = '22023';
   end if;
 
-  -- Proprieta'' + partita aperta, con lock: le chiamate concorrenti si serializzano.
+  -- Proprieta'' (riga in gioca) + partita aperta, con lock: le chiamate concorrenti si serializzano.
   select * into v_partita
     from public.partita pa
-   where pa.id = p_session_id and pa.utente_id = v_uid and pa.stato = 'open'
+   where pa.id = p_session_id and exists (select 1 from public.gioca g where g.partita_id = pa.id and g.utente_id = v_uid) and pa.stato = 'open'
    for update;
   if not found then
     raise exception 'session not open' using errcode = 'LU001';
@@ -677,7 +724,7 @@ begin
 
   select * into v_partita
     from public.partita pa
-   where pa.id = p_session_id and pa.utente_id = v_uid and pa.stato = 'open'
+   where pa.id = p_session_id and exists (select 1 from public.gioca g where g.partita_id = pa.id and g.utente_id = v_uid) and pa.stato = 'open'
    for update;
   if not found then
     raise exception 'session not open' using errcode = 'LU001';
@@ -812,7 +859,7 @@ begin
   end if;
   -- Legato a una partita del giocatore aperta, o chiusa da meno di 10 minuti (invii in coda).
   if not exists (select 1 from public.partita pa
-                  where pa.id = p_session_id and pa.utente_id = v_uid
+                  where pa.id = p_session_id and exists (select 1 from public.gioca g where g.partita_id = pa.id and g.utente_id = v_uid)
                     and (pa.stato = 'open' or pa.fine > now() - interval '10 minutes')) then
     raise exception 'no valid session' using errcode = 'LU005';
   end if;
@@ -843,7 +890,7 @@ begin
     raise exception 'unknown collectible' using errcode = '22023';
   end if;
   if not exists (select 1 from public.partita pa
-                  where pa.id = p_session_id and pa.utente_id = v_uid and pa.stato = 'open') then
+                  where pa.id = p_session_id and exists (select 1 from public.gioca g where g.partita_id = pa.id and g.utente_id = v_uid) and pa.stato = 'open') then
     raise exception 'session not open' using errcode = 'LU001';
   end if;
 

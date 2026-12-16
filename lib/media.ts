@@ -15,7 +15,7 @@ export const TUTORIAL_POSTER = '/img/titolo.webp'
 // Documento PDF di progetto (E/R, entita' e attributi, relazioni, schermate, come abbiamo lavorato).
 // Es. '/docs/Project_Lucid_documento.pdf' (file in public/docs/) oppure un URL esterno.
 // Vuoto = "in arrivo".
-export const PROJECT_PDF_URL = ''
+export const PROJECT_PDF_URL = '/docs/DOCUMENTO_PROGETTO.pdf'
 
 // Schema E/R in PDF (gia' nel sito).
 export const ER_PDF_URL = '/docs/SCHEMA_ER.pdf'
