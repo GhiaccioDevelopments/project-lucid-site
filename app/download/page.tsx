@@ -30,7 +30,7 @@ function Card({ d, children }: { d: DownloadInfo; children: React.ReactNode }) {
 export default function Download() {
   return (
     <>
-      <PageHead eyebrow="Download" title="Scarica Project Lucid" intro={<p>Due build, circa 300 MiB ciascuna. Controlla l&apos;impronta SHA-256 per essere sicuro che il file sia integro: in PowerShell <code>Get-FileHash &quot;Project Lucid.zip&quot;</code>, su Mac <code>shasum -a 256 ProjectLucid_Mac.zip</code>.</p>} />
+      <PageHead eyebrow="Download" title="Scarica Project Lucid" intro={<p>Due build, circa 300 MiB ciascuna. Controlla l&apos;impronta SHA-256 per essere sicuro che il file sia integro: in PowerShell <code>Get-FileHash ProjectLucid_Windows.zip</code>, su Mac <code>shasum -a 256 ProjectLucid_Mac.zip</code>.</p>} />
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal>

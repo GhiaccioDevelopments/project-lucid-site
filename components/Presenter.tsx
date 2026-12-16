@@ -74,7 +74,7 @@ function slides(): Slide[] {
     },
     {
       title: 'Relazioni e cardinalità',
-      notes: 'Le relazioni N:M diventano tabelle ponte. Spiego (0,N) e (1,1) con un esempio: un utente gioca molte partite, una partita appartiene a un solo utente.',
+      notes: 'Le relazioni N:M diventano tabelle ponte. Spiego (0,N) e (1,1) con un esempio: un utente gioca molte partite e, nello schema, una partita può avere più giocatori (GIOCA è N:M, con la tabella ponte gioca), anche se il gioco oggi è single player.',
       body: (
         <table className="w-full text-[0.95em]">
           <thead><tr className="text-left text-[0.7em] uppercase tracking-widest text-muted"><th className="pb-2">Relazione</th><th>Cardinalità</th><th>Tipo</th></tr></thead>
@@ -119,7 +119,7 @@ function slides(): Slide[] {
       notes: 'RLS: ogni giocatore vede solo le proprie righe. Il client non scrive direttamente: passa da funzioni sul server. Il tempo lo misura il server. La password è gestita da Supabase Auth con un hash.',
       body: (
         <div className="grid grid-cols-3 gap-[0.9em]">
-          <Tile t="RLS su ogni tabella">Un giocatore vede solo le proprie partite, i propri salvataggi, i propri trofei.</Tile>
+          <Tile t="RLS su ogni tabella">Un giocatore vede solo le proprie partite (tramite gioca), i propri salvataggi, i propri trofei.</Tile>
           <Tile t="Scritture via RPC">{SQL.rpcs.length} funzioni sul server controllano i dati prima di salvarli.</Tile>
           <Tile t="Il server misura">Durata e checkpoint sono controllati dal server: classifica difficile da falsificare.</Tile>
         </div>

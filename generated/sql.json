@@ -243,17 +243,8 @@
      "pk": true,
      "notNull": true,
      "fk": null,
-     "unique": true,
+     "unique": false,
      "def": "gen_random_uuid()"
-    },
-    {
-     "name": "utente_id",
-     "type": "uuid",
-     "pk": false,
-     "notNull": true,
-     "fk": "utente",
-     "unique": true,
-     "def": ""
     },
     {
      "name": "difficolta",
@@ -349,10 +340,37 @@
    "constraints": [
     "constraint partita_chiusa_coerente check ((stato = 'open') = (fine is null))",
     "constraint partita_finale_solo_se_completata check (finale is null or stato = 'completed')",
-    "constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio)",
-    "constraint partita_id_utente_uq unique (id, utente_id)"
+    "constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio)"
    ],
    "comment": "Entita' PARTITA (aggiunta al modello). Aperta da start_game_session, chiusa una sola volta da end_game_session.",
+   "hasRls": true
+  },
+  {
+   "name": "gioca",
+   "columns": [
+    {
+     "name": "utente_id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "utente",
+     "unique": false,
+     "def": ""
+    },
+    {
+     "name": "partita_id",
+     "type": "uuid",
+     "pk": true,
+     "notNull": true,
+     "fk": "partita",
+     "unique": false,
+     "def": ""
+    }
+   ],
+   "constraints": [
+    "constraint gioca_pk primary key (utente_id, partita_id)"
+   ],
+   "comment": "Relazione GIOCA (USER (0,N) - PARTITA (0,N)): chi partecipa a una partita. Scritta solo da start_game_session (gioco single player: una riga per partita).",
    "hasRls": true
   },
   {

@@ -136,7 +136,7 @@ export default function Database() {
       <Section id="sicurezza" eyebrow="Sicurezza" title="Chi può fare cosa, spiegato semplice">
         <div className="grid gap-5 md:grid-cols-3">
           {[
-            ['Ogni tabella ha una porta', `La Row Level Security (RLS) di PostgreSQL è attiva su ${SQL.tables.filter((t) => t.hasRls).length} tabelle su ${SQL.tables.length}. È una regola applicata a ogni riga: un giocatore vede soltanto le proprie partite, i propri salvataggi e i propri trofei. Le policy sono ${SQL.policies}.`],
+            ['Ogni tabella ha una porta', `La Row Level Security (RLS) di PostgreSQL è attiva su ${SQL.tables.filter((t) => t.hasRls).length} tabelle su ${SQL.tables.length}. È una regola applicata a ogni riga: un giocatore vede soltanto le proprie partite, i propri salvataggi e i propri trofei. Le policy sono ${SQL.policies}. GIOCA è una relazione N:M (tabella ponte gioca): nello schema una partita può avere più giocatori, anche se il gioco oggi è single player; la proprietà di una partita si verifica con una riga in gioca.`],
             ['Il client non scrive', `Il gioco non può inserire righe direttamente. Le scritture passano da ${SQL.rpcs.length} funzioni sul server (RPC) che controllano tutto prima di salvare: ${SQL.rpcs.slice(0, 5).map((r) => r.name).join(', ')}…`],
             ['Il server non si fida', 'Il tempo di una partita lo misura il server, non il gioco. I checkpoint devono arrivare in ordine e con tempi plausibili, e una partita si chiude una volta sola. Così la classifica è difficile da falsificare (non impossibile: un client sul PC dell\'utente non è mai sicuro al 100%).'],
           ].map(([t, d], i) => (
@@ -145,7 +145,7 @@ export default function Database() {
         </div>
         <Reveal className="mt-5">
           <Callout title="Password e chiavi">
-            <p>La password non è mai in chiaro e non è nelle nostre tabelle: la gestisce Supabase Auth con un hash. Nel gioco c&apos;è soltanto la chiave pubblica del progetto, che dà solo il ruolo anonimo; la chiave segreta non è mai nel client e il codice la rifiuta. Le regole sono verificate con test pgTAP eseguiti sul server reale il 14 dicembre: 66/66, 37/37 e 29/29.</p>
+            <p>La password non è mai in chiaro e non è nelle nostre tabelle: la gestisce Supabase Auth con un hash. Nel gioco c&apos;è soltanto la chiave pubblica del progetto, che dà solo il ruolo anonimo; la chiave segreta non è mai nel client e il codice la rifiuta. Le regole sono verificate con test pgTAP eseguiti sul server reale il 14 dicembre: 66/66, 37/37 e 29/29; sul database live dopo GIOCA N:M 68 + 37 + 36 = 141 test verdi.</p>
           </Callout>
         </Reveal>
       </Section>

@@ -22,6 +22,7 @@
 -- La password non e' mai salvata in chiaro (hash bcrypt gestito da Supabase Auth).
 --
 -- I dati esistenti vengono copiati prima di eliminare le vecchie tabelle.
+-- NOTA (stato finale per il sito): GIOCA N:M di 20261215120000_gioca_nm.sql e' gia' incorporata piu' sotto.
 -- Le RPC mantengono nome, parametri e chiavi della risposta (il client Unity cambia
 -- solo dove legge direttamente le tabelle); novita': save_settings.
 -- =====================================================================
@@ -167,7 +168,6 @@ comment on table public.ottiene is 'Relazione OTTIENE: trofei sbloccati. La chia
 -- PARTITA (aggiunta al modello: una riga per partita, base di classifica, statistiche e anti-cheat)
 create table public.partita (
   id            uuid primary key default gen_random_uuid(),
-  utente_id     uuid not null references public.utente (id) on delete cascade,
   difficolta    text not null check (difficolta in ('easy', 'normal', 'hard')),
   stato         text not null default 'open'
                   check (stato in ('open', 'completed', 'died', 'abandoned')),
@@ -181,14 +181,23 @@ create table public.partita (
   mostri        int      not null default 0 check (mostri >= 0),
   constraint partita_chiusa_coerente check ((stato = 'open') = (fine is null)),
   constraint partita_finale_solo_se_completata check (finale is null or stato = 'completed'),
-  constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio),
-  constraint partita_id_utente_uq unique (id, utente_id)
+  constraint partita_fine_dopo_inizio check (fine is null or fine >= inizio)
 );
-create index partita_utente_inizio_idx on public.partita (utente_id, inizio desc);
-create unique index partita_una_aperta_uq on public.partita (utente_id) where stato = 'open';
 comment on table  public.partita is 'Entita'' PARTITA (aggiunta al modello). Aperta da start_game_session, chiusa una sola volta da end_game_session.';
 comment on column public.partita.durata        is 'Durata calcolata dal SERVER: fine - inizio.';
 comment on column public.partita.durata_client is 'Durata dichiarata dal client, conservata per il controllo di coerenza.';
+
+-- GIOCA (USER N:M PARTITA): tabella ponte aggiunta dalla migrazione 20261215120000_gioca_nm.sql.
+-- STATO FINALE: questo file e' la 20261214120000_schema_er.sql con le modifiche della gioca_nm gia' applicate
+-- (utente_id tolto da PARTITA, tabella GIOCA aggiunta, RLS attiva) per mostrare le 13 tabelle reali del database live.
+create table public.gioca (
+  utente_id  uuid not null references public.utente (id)  on delete cascade,
+  partita_id uuid not null references public.partita (id) on delete cascade,
+  constraint gioca_pk primary key (utente_id, partita_id)
+);
+create index gioca_partita_idx on public.gioca (partita_id);
+comment on table public.gioca is 'Relazione GIOCA (USER (0,N) - PARTITA (0,N)): chi partecipa a una partita. Scritta solo da start_game_session (gioco single player: una riga per partita).';
+alter table public.gioca enable row level security;
 
 -- ATTRAVERSA (PARTITA N:N CHECKPOINT)
 create table public.attraversa (

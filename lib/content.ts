@@ -51,7 +51,8 @@ export const TIMELINE = [
   { d: '3-4 dicembre', t: 'Playtest e menu', x: 'Correzioni dopo il playtest, "DreadDirector", menu principale horror e immagini promozionali.' },
   { d: '5 dicembre', t: 'Boss e audio reale', x: 'Boss del Capitolo 3 e passata di suoni reali CC0 da Freesound.' },
   { d: '6 dicembre', t: 'Il database va online', x: 'Progetto Supabase reale: migrazioni applicate, test pgTAP verdi sul server, salvataggi nel cloud. EditMode 2518/2518.' },
-  { d: '14 dicembre', t: 'Database sul modello E/R', x: 'Ristrutturazione del database sullo schema E/R (12 tabelle) applicata al server dopo un backup; supporto macOS; schema E/R in PDF.' },
+  { d: '14 dicembre', t: 'Database sul modello E/R', x: 'Ristrutturazione del database sullo schema E/R (12 tabelle, poi 13 con GIOCA) applicata al server dopo un backup; supporto macOS; schema E/R in PDF.' },
+  { d: '16 dicembre', t: 'GIOCA N:M sul database live', x: 'Schema E/R aggiornato dallo studente e relazione GIOCA N:M applicata al database live (13 tabelle). Test pgTAP sul live: 68 + 37 + 36 = 141 test verdi.' },
 ]
 
 export const TOOLS = [
